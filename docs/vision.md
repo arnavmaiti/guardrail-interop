@@ -91,8 +91,9 @@ to adopt it.
 ## Design principles
 
 1. **Small core, explicit extensions.** The core covers allow, deny, modify and
-   log for text messages. Everything else (tool calls, streaming, images) is a
-   named, versioned extension that parties negotiate.
+   log for prompts, responses and agent tool calls. Everything else (streaming,
+   images, other modalities) is a named, versioned extension that parties
+   negotiate.
 2. **Latency is part of the contract.** Every request carries its deadline, and
    the caller's fail-open or fail-closed choice is declared, not implied. The
    protocol is designed for sub-second budgets like the 1000 ms one Claude hooks
@@ -148,8 +149,9 @@ tests both sides.
 | Adapters | Translators from existing platform formats (Claude hooks, Databricks external guardrail, gateway plug-ins) to GIP | 2 in v0.1 |
 | Conformance kit | Mock platform, mock guardrail and a test suite runnable in CI | v0.1 (alpha) |
 
-Later extensions: tool calls and agent actions, streaming responses, multimodal
-content, OpenTelemetry conventions, gRPC and Envoy bindings.
+Tool calls and agent actions are part of the v0.1 core. Later extensions:
+streaming responses, multimodal content, OpenTelemetry conventions, gRPC and
+Envoy bindings.
 
 ## Relationship to existing standards
 
@@ -268,8 +270,9 @@ These need a decision before the whitepaper outline is final; the ones marked
 - [ ] (WP) Agent-specific verdicts: "ask the user" as distinct from "unsafe", and
       a structured reason the agent can act on to try something else (seen in
       OpenGuardrails' agent gateway)
-- [ ] (WP) Tool calls and agent actions: core or extension in v0.1. Agent tool
-      calls are where guardrail products are heading, which argues for core
+- [x] (WP) Tool calls and agent actions: **decided 2026-11-25, core from
+      v0.1.** Agent tool calls are where guardrail products are heading, and
+      retrofitting them later would break the core schema
 - [ ] (WP) Who decides fail-open or fail-closed: the caller only, or the guardrail
       can request one
 - [ ] (WP) Conversation context: latest turn by default with a request for more,
@@ -280,12 +283,16 @@ These need a decision before the whitepaper outline is final; the ones marked
 
 ### Whitepaper
 
-- [ ] (WP) Scope: problem and survey only, or problem, survey and the GIP
-      proposal
-- [ ] (WP) Venue: arXiv, blog, OWASP GenAI Security Project submission, or a
-      workshop paper with measurements
-- [ ] (WP) Measurements: survey from docs only, or also test real gateways'
-      timeout and failure behavior
+- [x] (WP) Scope: **decided 2026-11-25, problem, survey, taxonomy and design
+      principles, plus a short protocol sketch** and a call for collaborators.
+      The full spec stays out of the paper so feedback can shape it
+- [x] (WP) Venue: **decided 2026-11-25, arXiv (cs.CR) for a citable version,
+      the paper in this repo, and a blog post.** Submit to the OWASP GenAI
+      Security Project or CoSAI afterwards
+- [x] (WP) Measurements: **decided 2026-11-25, public docs plus small
+      reproducible tests** of open-source gateways against a mock guardrail
+      (timeouts, fail-open and fail-closed). No commercial guardrail services
+      are tested, to stay clear of benchmarking vendors
 
 ## Sources
 
