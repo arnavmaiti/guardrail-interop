@@ -86,7 +86,7 @@ A single comparison table, then one short subsection per dimension:
 | Streaming | Not supported; buffered; chunked |
 | Agent actions | Not covered; covered by separate product |
 
-(Table values are placeholders until section 3 is written from sources.)
+Drafted in [sections/04-taxonomy.md](sections/04-taxonomy.md) from the completed survey; the table above was the planning sketch.
 
 ### 5. Why the differences matter: small reproducible tests
 
