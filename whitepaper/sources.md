@@ -6,7 +6,9 @@ such and is never the only source for a technical claim.
 
 | Source | What it supports | Type | Accessed |
 | --- | --- | --- | --- |
-| [Zscaler: Managing Inbound Integrations](https://help.zscaler.com/secure-ai-users/managing-inbound-integrations) | Claude inference hooks setup (HMAC `whsec_` secret, 1000 ms timeout, enforce verdicts); Databricks external guardrail setup (OAuth client credentials, input/output phase, log mode, 60–90 s apply delay) | Vendor docs | 2026-11-25 |
+| [Anthropic: Configure Inference hooks](https://platform.claude.com/docs/en/manage-claude/inference-hooks-configuration) | Inference hooks enforcement states, failure modes, timeout range and default, rollout, circuit breaker, audit | Platform docs (primary) | 2026-11-25 |
+| [Anthropic: Develop an Inference hooks integration](https://platform.claude.com/docs/en/manage-claude/inference-hooks-endpoint) | Prompt and tool call frames, verdict schema, Standard Webhooks signing, retry, forward compatibility | Platform docs (primary) | 2026-11-25 |
+| [Zscaler: Managing Inbound Integrations](https://help.zscaler.com/secure-ai-users/managing-inbound-integrations) | One vendor's Claude inference hooks setup (recommends a 1,000 ms timeout; offers whole-history analysis on the vendor side); Databricks external guardrail setup (OAuth client credentials, input/output phase, log mode, 60–90 s apply delay) | Vendor docs | 2026-11-25 |
 | [AWS: Use the ApplyGuardrail API](https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-use-independent-api.html) | Bedrock's standalone guardrail API | Vendor docs | 2026-11-25 |
 | [LiteLLM: apply_guardrail](https://docs.litellm.ai/docs/apply_guardrail) | LiteLLM's guardrail endpoint and hook modes | Project docs | 2026-11-25 |
 | [LiteLLM: CrowdStrike AIDR](https://docs.litellm.ai/docs/proxy/guardrails/crowdstrike_aidr) | AIDR integration; configurable fail-open/fail-closed | Project docs | 2026-11-25 |

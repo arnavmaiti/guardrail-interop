@@ -19,7 +19,7 @@ failure handling, redaction and context.
 
 | Platform | How it calls a guardrail today |
 | --- | --- |
-| Claude inference hooks | Signed callback per prompt (HMAC, `whsec_` secret), allow/deny, admin-set timeout |
+| Claude inference hooks | Signed callback per prompt and tool call (Standard Webhooks signing), allow/deny, admin-set timeout and fail-open or fail-closed |
 | Databricks Unity AI Gateway | External guardrail policy over a Unity Catalog HTTP connection, OAuth client credentials |
 | AWS Bedrock | `ApplyGuardrail` API, IAM-authenticated |
 | LiteLLM, Portkey, NeMo Guardrails | A plug-in per vendor, each with its own config and failure semantics |
