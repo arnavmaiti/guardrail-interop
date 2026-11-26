@@ -6,7 +6,7 @@ compared side by side in the taxonomy (section 4).
 | # | Mechanism | File | Status |
 | --- | --- | --- | --- |
 | 3.1 | Claude inference hooks | [3.1-claude-inference-hooks.md](3.1-claude-inference-hooks.md) | Draft |
-| 3.2 | Databricks Unity AI Gateway external guardrails | | Not started |
+| 3.2 | Databricks external service policies | [3.2-databricks-external-service-policies.md](3.2-databricks-external-service-policies.md) | Draft |
 | 3.3 | AWS Bedrock `ApplyGuardrail` | | Not started |
 | 3.4 | Open-source gateways: LiteLLM, Portkey | | Not started |
 | 3.5 | NeMo Guardrails | | Not started |
