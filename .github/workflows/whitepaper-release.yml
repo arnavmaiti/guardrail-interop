@@ -1,0 +1,38 @@
+name: whitepaper-release
+
+# Publishes a GitHub release with the built whitepaper when a tag such as
+# whitepaper-v0.1 is pushed. Tags with a suffix (for example
+# whitepaper-v0.1-rc.1) are marked as pre-releases.
+on:
+  push:
+    tags: ["whitepaper-v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build PDF and HTML
+        run: >
+          docker run --rm -v "$PWD:/data" -w /data --entrypoint sh
+          pandoc/extra:3.7 whitepaper/build/build.sh
+      - name: Name files after the tag
+        run: |
+          version="${GITHUB_REF_NAME#whitepaper-}"
+          mkdir -p release
+          cp whitepaper/build/out/whitepaper.pdf "release/guardrail-interop-whitepaper-${version}.pdf"
+          cp whitepaper/build/out/whitepaper.html "release/guardrail-interop-whitepaper-${version}.html"
+          ls -l release
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          prerelease=""
+          case "${GITHUB_REF_NAME#whitepaper-v}" in *-*) prerelease="--prerelease" ;; esac
+          gh release create "$GITHUB_REF_NAME" release/* \
+            --title "Whitepaper ${GITHUB_REF_NAME#whitepaper-}" \
+            --notes "Built from ${GITHUB_SHA} by the whitepaper-release workflow." \
+            --verify-tag $prerelease
