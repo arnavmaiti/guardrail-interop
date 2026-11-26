@@ -1,0 +1,51 @@
+# LiteLLM proxy config for the section 5 experiments.
+# Every guardrail uses the Generic Guardrail API in pre_call mode and points at
+# one scenario of the mock guardrail. The runner picks one guardrail per request
+# with the "guardrails" request field, so nothing runs by default.
+#
+# Naming: <scenario>[-t<timeout seconds>][-<option>]
+#   no -t suffix   = LiteLLM's default timeout
+#   -failopen      = fail_on_error: false
+#   -unreachopen   = unreachable_fallback: fail_open
+
+model_list:
+  - model_name: mock-model
+    litellm_params:
+      model: openai/mock-model
+      api_base: http://mockmodel:9100/v1
+      api_key: not-a-real-key
+
+guardrails:
+  # Valid verdicts
+  - guardrail_name: allow
+    litellm_params: {guardrail: generic_guardrail_api, mode: pre_call, api_base: "http://mockguardrail:9000/litellm/allow"}
+  - guardrail_name: deny
+    litellm_params: {guardrail: generic_guardrail_api, mode: pre_call, api_base: "http://mockguardrail:9000/litellm/deny"}
+  - guardrail_name: modify
+    litellm_params: {guardrail: generic_guardrail_api, mode: pre_call, api_base: "http://mockguardrail:9000/litellm/modify"}
+
+  # Slow guardrail (answers deny after the delay)
+  - guardrail_name: slow-60
+    litellm_params: {guardrail: generic_guardrail_api, mode: pre_call, api_base: "http://mockguardrail:9000/litellm/slow-60"}
+  - guardrail_name: slow-10-t2
+    litellm_params: {guardrail: generic_guardrail_api, mode: pre_call, api_base: "http://mockguardrail:9000/litellm/slow-10", timeout: 2}
+  - guardrail_name: slow-10-t2-failopen
+    litellm_params: {guardrail: generic_guardrail_api, mode: pre_call, api_base: "http://mockguardrail:9000/litellm/slow-10", timeout: 2, fail_on_error: false}
+  - guardrail_name: slow-10-t2-unreachopen
+    litellm_params: {guardrail: generic_guardrail_api, mode: pre_call, api_base: "http://mockguardrail:9000/litellm/slow-10", timeout: 2, unreachable_fallback: fail_open}
+
+  # Errors and bad answers
+  - guardrail_name: error500
+    litellm_params: {guardrail: generic_guardrail_api, mode: pre_call, api_base: "http://mockguardrail:9000/litellm/error500"}
+  - guardrail_name: error500-failopen
+    litellm_params: {guardrail: generic_guardrail_api, mode: pre_call, api_base: "http://mockguardrail:9000/litellm/error500", fail_on_error: false}
+  - guardrail_name: malformed
+    litellm_params: {guardrail: generic_guardrail_api, mode: pre_call, api_base: "http://mockguardrail:9000/litellm/malformed"}
+  - guardrail_name: unknown
+    litellm_params: {guardrail: generic_guardrail_api, mode: pre_call, api_base: "http://mockguardrail:9000/litellm/unknown"}
+
+  # Nothing listens on port 9999
+  - guardrail_name: unreachable
+    litellm_params: {guardrail: generic_guardrail_api, mode: pre_call, api_base: "http://mockguardrail:9999/litellm/allow"}
+  - guardrail_name: unreachable-unreachopen
+    litellm_params: {guardrail: generic_guardrail_api, mode: pre_call, api_base: "http://mockguardrail:9999/litellm/allow", unreachable_fallback: fail_open}

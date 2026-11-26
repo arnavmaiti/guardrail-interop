@@ -1,0 +1,31 @@
+# Section 5 test bed: two gateways, a scripted guardrail and a mock model.
+# Gateway images are pinned to the versions the results were recorded with.
+services:
+  mockguardrail:
+    build:
+      context: .
+      args: {CMD: mockguardrail}
+    ports: ["9000:9000"]
+
+  mockmodel:
+    build:
+      context: .
+      args: {CMD: mockmodel}
+    ports: ["9100:9100"]
+
+  litellm:
+    image: ghcr.io/berriai/litellm:v1.111.0
+    command: ["--config", "/app/config.yaml", "--port", "4000"]
+    environment:
+      # Local-only test key for this test bed (LiteLLM refuses to start without
+      # one). It protects nothing; the runner sends the same value.
+      LITELLM_MASTER_KEY: sk-section5-local-test-0de8bec704197fff01c533513aca251a22cd85d46fb2b021
+    volumes:
+      - ./litellm/config.yaml:/app/config.yaml:ro
+    ports: ["4000:4000"]
+    depends_on: [mockguardrail, mockmodel]
+
+  portkey:
+    image: portkeyai/gateway:1.15.2
+    ports: ["8787:8787"]
+    depends_on: [mockguardrail, mockmodel]

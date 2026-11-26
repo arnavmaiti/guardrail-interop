@@ -104,6 +104,9 @@ Drafted in [sections/04-taxonomy.md](sections/04-taxonomy.md) from the completed
 - **Threat angle:** an attacker who can slow the guardrail (for example with
   very long inputs) may force a fail-open path.
 
+Drafted in [sections/05-gateway-tests.md](sections/05-gateway-tests.md), with the
+test bed in [experiments/](experiments/README.md).
+
 ### 6. Design principles for an interoperable verdict protocol
 
 Taken from [docs/vision.md](../docs/vision.md#design-principles), each tied to
