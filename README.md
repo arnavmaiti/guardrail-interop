@@ -21,7 +21,7 @@ failure handling, redaction and context.
 | --- | --- |
 | Claude inference hooks | Signed callback per prompt and tool call (Standard Webhooks signing), allow/deny, admin-set timeout and fail-open or fail-closed |
 | Databricks Unity Gateway | External service policy on model and MCP input/output, OAuth client credentials, fixed 5 s deadline, always fail-closed |
-| AWS Bedrock | `ApplyGuardrail` API, IAM-authenticated |
+| AWS Bedrock | `ApplyGuardrail` API called by the app or gateway; returns intervene or not, plus masked text; caller enforces |
 | LiteLLM, Portkey, NeMo Guardrails | A plug-in per vendor, each with its own config and failure semantics |
 
 No standards body defines this contract today. See [docs/vision.md](docs/vision.md)
