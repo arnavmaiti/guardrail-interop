@@ -1,0 +1,14 @@
+title: "The N×M Guardrail Problem"
+subtitle: "Toward an Interoperable Verdict Protocol for AI Platforms"
+author: "Arnav Maiti"
+date: "Draft, not for distribution"
+lang: en-US
+papersize: letter
+geometry: "margin=1in"
+fontsize: 10pt
+colorlinks: true
+linkcolor: "blue"
+urlcolor: "blue"
+toc-title: "Contents"
+# GitHub base for repository-relative links (used by filters/repo-links.lua).
+repo-base: "https://github.com/arnavmaiti/guardrail-interop/blob/main/"

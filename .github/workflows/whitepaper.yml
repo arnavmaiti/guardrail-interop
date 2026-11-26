@@ -1,0 +1,29 @@
+name: whitepaper
+
+on:
+  pull_request:
+    paths: ["whitepaper/**", ".github/workflows/whitepaper.yml"]
+  push:
+    branches: [main]
+    paths: ["whitepaper/**", ".github/workflows/whitepaper.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build PDF and HTML
+        run: >
+          docker run --rm -v "$PWD:/data" -w /data --entrypoint sh
+          pandoc/extra:3.7 whitepaper/build/build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: whitepaper-draft
+          path: |
+            whitepaper/build/out/whitepaper.pdf
+            whitepaper/build/out/whitepaper.html
+          retention-days: 30
