@@ -41,4 +41,12 @@ such and is never the only source for a technical claim.
 | [OpenGuardrails paper (arXiv 2510.19169)](https://arxiv.org/abs/2510.19169) | Open-source guardrail model and platform | Paper | 2026-11-25 |
 | [CoSAI: Year 2, agentic security](https://www.coalitionforsecureai.org/cosai-year-2-the-future-of-agentic-security/) | CoSAI scope; no guardrail-verdict workstream found | Standards body | 2026-11-25 |
 | [SANS: MOSAIC coordination group](https://www.sans.org/press/announcements/global-ai-security-standard-organizations-gather-mosaic-reduce-fragmentation) | MOSAIC scope (taxonomy, not protocol) | Press release | 2026-11-25 |
+| [Guardrails AI repository](https://github.com/guardrails-ai/guardrails) and [Hub](https://guardrailsai.com/hub) | Framework, validators, server mode without a published verdict schema (related work) | Project repo (primary) | 2026-11-26 |
+| [LLM Guard repository](https://github.com/protectai/llm-guard) | Input and output scanners; archived and unmaintained (related work) | Project repo (primary) | 2026-11-26 |
+| [Llama Guard 4 model card](https://huggingface.co/meta-llama/Llama-Guard-4-12B) | Safety classifier model and output convention (related work) | Model card (primary) | 2026-11-26 |
+| [LlamaFirewall](https://github.com/meta-llama/PurpleLlama/tree/main/LlamaFirewall) | In-process agent security library, no network protocol (related work) | Project repo (primary) | 2026-11-26 |
+| [Envoy ext_proc filter](https://www.envoyproxy.io/docs/envoy/latest/configuration/http/http_filters/ext_proc_filter) | External HTTP processing over gRPC; closest neutral protocol in shape (related work) | Project docs (primary) | 2026-11-26 |
+| [MCP specification: tools](https://modelcontextprotocol.io/specification/2025-11-25/server/tools) | Tool calls; human-in-the-loop guidance, no verdict message (related work) | Spec (primary) | 2026-11-26 |
+| [OpenTelemetry GenAI semantic conventions](https://github.com/open-telemetry/semantic-conventions-genai) | GenAI and MCP telemetry; no guardrail events on overview pages (related work) | Spec repo (primary) | 2026-11-26 |
+| [OWASP GenAI Security Project](https://genai.owasp.org/) | Risk lists and guidance, including agentic applications (related work) | Project site (primary) | 2026-11-26 |
 | [TechCrunch: CrowdStrike to acquire Zscaler](https://techcrunch.com/2026/11/23/crowdstrike-to-acquire-zscaler-for-44-billion/) | Context for the conflict-of-interest risk only; not whitepaper content | News | 2026-11-25 |
