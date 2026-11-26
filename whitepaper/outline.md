@@ -134,6 +134,10 @@ The remaining open questions, framed for reviewers:
 - Streaming responses: core or extension?
 - Privacy: retention and redaction obligations on the guardrail.
 
+Drafted in [sections/08-open-design-questions.md](sections/08-open-design-questions.md),
+split into positions the sketch takes (to be tested) and questions it leaves
+open, plus several more raised by the survey.
+
 ### 9. Related work
 
 Guardrail frameworks and models (NeMo Guardrails, Guardrails AI, LLM Guard,
