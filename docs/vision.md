@@ -29,8 +29,8 @@ platform.
 | [Claude inference hooks][claude-hooks] | Platform calls vendor on each prompt and tool call | Standard Webhooks signing (HMAC, `whsec_`) | Allow or deny | Admin-set timeout (1–10,000 ms, default 5,000 ms); failure is fail-open or fail-closed by admin choice |
 | [Databricks Unity Gateway][dbx-api] | External service policy on model and MCP input, output or both | OAuth client credentials | ALLOW, DENY, ASK (tool calls); enforce or log mode | Fixed 5 s deadline; always fail-closed in enforce mode |
 | [AWS Bedrock ApplyGuardrail][bedrock] | Application or gateway calls Bedrock's own guardrail | AWS identity and permissions | NONE or GUARDRAIL_INTERVENED, with masked text and assessments | Not specified; caller decides |
-| [LiteLLM][litellm] | Gateway calls vendor pre- or post-call | Per-vendor config | Per-vendor | Fail-closed by default for some vendors, configurable |
-| [Portkey][portkey] | Gateway config object per vendor | Per-vendor config | Per-vendor | Per-vendor |
+| [LiteLLM Generic Guardrail API][litellm-generic] | Gateway calls guardrail pre-call, during call, post-call or logging-only | API key or static headers | NONE, BLOCKED, GUARDRAIL_INTERVENED (modify) | Configurable timeout and retries; fail-closed by default |
+| [Portkey webhook guardrail][portkey-byog] | Gateway calls webhook before or after the request | Static headers | Boolean verdict plus optional replacement body | Default 3,000 ms; fail-open on timeout and non-blocking by default |
 
 On the other side, vendors such as [Zscaler AI Guard][zs-aiguard],
 [CrowdStrike Falcon AIDR][litellm-aidr] and [Palo Alto Prisma AIRS][prisma] each
@@ -166,9 +166,12 @@ GIP defines only the verdict contract and builds on these for everything else.
 | Model Context Protocol | How tool calls and tool results are described in the tool-call extension | MCP defines the call, not whether it is allowed |
 | OpenTelemetry GenAI conventions | Span and attribute names for guardrail decisions, proposed upstream as an extension | Observability only |
 | Envoy external processing | A later transport binding so service meshes can call guardrails natively | Transport only |
+| [LiteLLM Generic Guardrail API][litellm-generic] (gateway-specific, beta) | The closest prior art: normalized content, tool calls, a modify verdict, explicit fail-open and fail-closed settings, retries. GIP should map to it without loss | Scoped to one gateway (`litellm_*` path and fields); no request signing; failure semantics live in gateway config |
 
-No existing standard defines the verdict itself, which is the gap this project
-fills.
+No vendor-neutral standard defines the verdict itself, which is the gap this
+project fills. Several platforms and gateways have each defined their own
+"generic" guardrail API (Databricks, LiteLLM, Portkey), which is the N×M problem
+in its clearest form.
 
 ## Governance and releases
 
@@ -276,6 +279,9 @@ These need a decision before the whitepaper outline is final; the ones marked
       retrofitting them later would break the core schema
 - [ ] (WP) Who decides fail-open or fail-closed: the caller only, or the guardrail
       can request one
+- [ ] Compatibility with LiteLLM's Generic Guardrail API: should GIP's core be a
+      superset that a LiteLLM adapter maps to without loss, and is it worth
+      inviting LiteLLM maintainers to review early drafts?
 - [ ] (WP) Conversation context: latest turn by default with a request for more,
       or always the full history
 - [ ] (WP) Streaming responses: in the core, or an extension for v0.2
@@ -302,9 +308,9 @@ access dates.
 
 [claude-hooks]: https://platform.claude.com/docs/en/manage-claude/inference-hooks-endpoint
 [dbx-api]: https://docs.databricks.com/aws/en/data-governance/unity-catalog/service-policies/external-policy-api
+[litellm-generic]: https://docs.litellm.ai/docs/adding_provider/generic_guardrail_api
+[portkey-byog]: https://portkey.ai/docs/integrations/guardrails/bring-your-own-guardrails
 [bedrock]: https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-use-independent-api.html
-[litellm]: https://docs.litellm.ai/docs/apply_guardrail
-[portkey]: https://portkey.ai/docs/integrations/guardrails/bedrock-guardrails.md
 [zs-aiguard]: https://www.zscaler.com/products-and-solutions/ai-guard-for-apps
 [litellm-aidr]: https://docs.litellm.ai/docs/proxy/guardrails/crowdstrike_aidr
 [prisma]: https://docs.paloaltonetworks.com/prisma-airs/ai-gateway/ai-gateway-guardrails
