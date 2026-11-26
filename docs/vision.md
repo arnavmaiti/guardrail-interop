@@ -27,7 +27,7 @@ platform.
 | Platform | How it calls the guardrail | Auth | Verdict | Failure behavior |
 | --- | --- | --- | --- | --- |
 | [Claude inference hooks][claude-hooks] | Platform calls vendor on each prompt and tool call | Standard Webhooks signing (HMAC, `whsec_`) | Allow or deny | Admin-set timeout (1–10,000 ms, default 5,000 ms); failure is fail-open or fail-closed by admin choice |
-| [Databricks Unity AI Gateway][zs-inbound] | External guardrail policy on input, output or both | OAuth client credentials | Enforce or log mode | Policy takes 60–90 s to apply |
+| [Databricks Unity Gateway][dbx-api] | External service policy on model and MCP input, output or both | OAuth client credentials | ALLOW, DENY, ASK (tool calls); enforce or log mode | Fixed 5 s deadline; always fail-closed in enforce mode |
 | [AWS Bedrock ApplyGuardrail][bedrock] | Application calls Bedrock's own guardrail | AWS IAM | Intervened or not, with assessments | Caller decides |
 | [LiteLLM][litellm] | Gateway calls vendor pre- or post-call | Per-vendor config | Per-vendor | Fail-closed by default for some vendors, configurable |
 | [Portkey][portkey] | Gateway config object per vendor | Per-vendor config | Per-vendor | Per-vendor |
@@ -119,7 +119,7 @@ exists to make it easy to adopt.
 flowchart TB
     subgraph Callers["AI platforms (callers)"]
         C1["Claude inference hooks"]
-        C2["Databricks Unity AI Gateway"]
+        C2["Databricks Unity Gateway"]
         C3["Gateways: LiteLLM, Portkey"]
     end
     A["Adapters<br/>translate today's hook formats into GIP"]
@@ -300,8 +300,8 @@ These need a decision before the whitepaper outline is final; the ones marked
 See [whitepaper/sources.md](../whitepaper/sources.md) for the full list with
 access dates.
 
-[zs-inbound]: https://help.zscaler.com/secure-ai-users/managing-inbound-integrations
 [claude-hooks]: https://platform.claude.com/docs/en/manage-claude/inference-hooks-endpoint
+[dbx-api]: https://docs.databricks.com/aws/en/data-governance/unity-catalog/service-policies/external-policy-api
 [bedrock]: https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-use-independent-api.html
 [litellm]: https://docs.litellm.ai/docs/apply_guardrail
 [portkey]: https://portkey.ai/docs/integrations/guardrails/bedrock-guardrails.md
