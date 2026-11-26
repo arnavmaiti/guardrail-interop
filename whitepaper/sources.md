@@ -15,6 +15,10 @@ such and is never the only source for a technical claim.
 | [AWS: ApplyGuardrail API reference](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_runtime_ApplyGuardrail.html) | Request and response fields, action values, errors | Platform docs (primary) | 2026-11-25 |
 | [AWS: GuardrailContentBlock](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_runtime_GuardrailContentBlock.html) | Content is text or image | Platform docs (primary) | 2026-11-25 |
 | [AWS: InvokeGuardrailChecks API reference](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_runtime_InvokeGuardrailChecks.html) | Inline checks over role-tagged messages, score-based results | Platform docs (primary) | 2026-11-25 |
+| [LiteLLM: Guardrails quick start](https://docs.litellm.ai/docs/proxy/guardrails/quick_start) | Guardrail modes, stream scope, logging-only, default-on and per-key control | Project docs (primary) | 2026-11-25 |
+| [LiteLLM: Generic Guardrail API](https://docs.litellm.ai/docs/adding_provider/generic_guardrail_api) | Gateway-defined vendor contract: request and response format, modify verdict, fail-open and fail-closed settings, retries | Project docs (primary) | 2026-11-25 |
+| [Portkey: Guardrails](https://portkey.ai/docs/product/guardrails) | Guardrail actions (async, deny defaults), 246 and 446 status codes, last-message evaluation, streaming behavior | Project docs (primary) | 2026-11-25 |
+| [Portkey: Bring Your Own Guardrails](https://portkey.ai/docs/integrations/guardrails/bring-your-own-guardrails) | Webhook contract, 3,000 ms default timeout, fail-open on timeout, transformations | Project docs (primary) | 2026-11-25 |
 | [LiteLLM: apply_guardrail](https://docs.litellm.ai/docs/apply_guardrail) | LiteLLM's guardrail endpoint and hook modes | Project docs | 2026-11-25 |
 | [LiteLLM: CrowdStrike AIDR](https://docs.litellm.ai/docs/proxy/guardrails/crowdstrike_aidr) | AIDR integration; configurable fail-open/fail-closed | Project docs | 2026-11-25 |
 | [LiteLLM: Bedrock guardrails](https://docs.litellm.ai/docs/proxy/guardrails/bedrock) | Gateway calling Bedrock ApplyGuardrail pre/post call | Project docs | 2026-11-25 |
