@@ -17,7 +17,28 @@ On Windows with Git Bash, prefix the command with `MSYS_NO_PATHCONV=1` and use
 
 Outputs go to `whitepaper/build/out/`: `whitepaper.pdf` and `whitepaper.html`.
 CI builds both on every pull request that touches `whitepaper/` and attaches
-them to the run as the `whitepaper-draft` artifact.
+them to the run as the `whitepaper-draft` artifact, kept for 30 days.
+
+## Publish a release
+
+Pushing a tag named `whitepaper-v<version>` builds the paper and publishes a
+GitHub release with `guardrail-interop-whitepaper-<version>.pdf` and `.html`
+attached ([workflow](../../.github/workflows/whitepaper-release.yml)). A tag
+with a suffix, such as `whitepaper-v0.1-rc.1`, is published as a pre-release.
+
+From an up-to-date `main`:
+
+```bash
+git tag -a whitepaper-v0.1 -m "Whitepaper v0.1"
+```
+
+```bash
+git push origin whitepaper-v0.1
+```
+
+Releases are permanent links, so tag only a version you are ready to share,
+and follow the disclosure rules in [`disclosures/`](../../disclosures/README.md)
+before a release or the repository becomes public.
 
 ## What the build does
 
