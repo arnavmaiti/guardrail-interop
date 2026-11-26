@@ -11,7 +11,7 @@ compared side by side in the taxonomy (section 4).
 | 3.4 | Open-source gateways: LiteLLM and Portkey (now Prisma AIRS AI Gateway) | [3.4-open-source-gateways.md](3.4-open-source-gateways.md) | Draft |
 | 3.5 | NeMo Guardrails | [3.5-nemo-guardrails.md](3.5-nemo-guardrails.md) | Draft |
 | 3.6 | OpenGuardrails agent gateway | [3.6-openguardrails-agent-gateway.md](3.6-openguardrails-agent-gateway.md) | Draft |
-| 3.7 | The vendor side: repeated per-platform adapters | | Not started |
+| 3.7 | The vendor side: repeated per-platform adapters | [3.7-vendor-adapter-overlap.md](3.7-vendor-adapter-overlap.md) | Draft |
 
 ## Rules
 
