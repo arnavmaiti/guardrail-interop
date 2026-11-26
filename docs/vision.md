@@ -28,7 +28,7 @@ platform.
 | --- | --- | --- | --- | --- |
 | [Claude inference hooks][claude-hooks] | Platform calls vendor on each prompt and tool call | Standard Webhooks signing (HMAC, `whsec_`) | Allow or deny | Admin-set timeout (1–10,000 ms, default 5,000 ms); failure is fail-open or fail-closed by admin choice |
 | [Databricks Unity Gateway][dbx-api] | External service policy on model and MCP input, output or both | OAuth client credentials | ALLOW, DENY, ASK (tool calls); enforce or log mode | Fixed 5 s deadline; always fail-closed in enforce mode |
-| [AWS Bedrock ApplyGuardrail][bedrock] | Application calls Bedrock's own guardrail | AWS IAM | Intervened or not, with assessments | Caller decides |
+| [AWS Bedrock ApplyGuardrail][bedrock] | Application or gateway calls Bedrock's own guardrail | AWS identity and permissions | NONE or GUARDRAIL_INTERVENED, with masked text and assessments | Not specified; caller decides |
 | [LiteLLM][litellm] | Gateway calls vendor pre- or post-call | Per-vendor config | Per-vendor | Fail-closed by default for some vendors, configurable |
 | [Portkey][portkey] | Gateway config object per vendor | Per-vendor config | Per-vendor | Per-vendor |
 
