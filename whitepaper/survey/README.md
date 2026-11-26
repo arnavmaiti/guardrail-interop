@@ -10,7 +10,7 @@ compared side by side in the taxonomy (section 4).
 | 3.3 | AWS Bedrock `ApplyGuardrail` | [3.3-aws-bedrock-applyguardrail.md](3.3-aws-bedrock-applyguardrail.md) | Draft |
 | 3.4 | Open-source gateways: LiteLLM and Portkey (now Prisma AIRS AI Gateway) | [3.4-open-source-gateways.md](3.4-open-source-gateways.md) | Draft |
 | 3.5 | NeMo Guardrails | [3.5-nemo-guardrails.md](3.5-nemo-guardrails.md) | Draft |
-| 3.6 | OpenGuardrails agent gateway | | Not started |
+| 3.6 | OpenGuardrails agent gateway | [3.6-openguardrails-agent-gateway.md](3.6-openguardrails-agent-gateway.md) | Draft |
 | 3.7 | The vendor side: repeated per-platform adapters | | Not started |
 
 ## Rules

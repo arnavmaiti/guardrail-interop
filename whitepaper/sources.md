@@ -34,6 +34,7 @@ such and is never the only source for a technical claim.
 | [CrowdStrike: Falcon AIDR GA](https://www.crowdstrike.com/en-us/blog/crowdstrike-secures-growing-ai-attack-surface-with-falcon-aidr) | AIDR general availability | Vendor marketing | 2026-11-25 |
 | [Standard Webhooks spec](https://raw.githubusercontent.com/standard-webhooks/standard-webhooks/main/spec/standard-webhooks.md) | Webhook headers, HMAC-SHA256, `whsec_` secrets, timestamp tolerance | Spec | 2026-11-25 |
 | [OpenGuardrails repo](https://github.com/openguardrails/openguardrails) | Open-source agent guardrail; Higress gateway plug-in; agent verdict types | Project repo | 2026-11-25 |
+| [OpenGuardrails CLI README](https://github.com/openguardrails/openguardrails/blob/main/cli/README.md) | Inline agent gateway, rules then model, failure modes, dropped per-agent plugins, protocol caveats | Project repo (primary) | 2026-11-25 |
 | [OpenGuardrails paper (arXiv 2510.19169)](https://arxiv.org/abs/2510.19169) | Open-source guardrail model and platform | Paper | 2026-11-25 |
 | [CoSAI: Year 2, agentic security](https://www.coalitionforsecureai.org/cosai-year-2-the-future-of-agentic-security/) | CoSAI scope; no guardrail-verdict workstream found | Standards body | 2026-11-25 |
 | [SANS: MOSAIC coordination group](https://www.sans.org/press/announcements/global-ai-security-standard-organizations-gather-mosaic-reduce-fragmentation) | MOSAIC scope (taxonomy, not protocol) | Press release | 2026-11-25 |
