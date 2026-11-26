@@ -26,7 +26,7 @@ platform.
 
 | Platform | How it calls the guardrail | Auth | Verdict | Failure behavior |
 | --- | --- | --- | --- | --- |
-| [Claude inference hooks][zs-inbound] | Platform calls vendor on each prompt | HMAC signing secret (`whsec_`) | Allow or deny | Verdict timeout set by admin (1000 ms in the guide) |
+| [Claude inference hooks][claude-hooks] | Platform calls vendor on each prompt and tool call | Standard Webhooks signing (HMAC, `whsec_`) | Allow or deny | Admin-set timeout (1–10,000 ms, default 5,000 ms); failure is fail-open or fail-closed by admin choice |
 | [Databricks Unity AI Gateway][zs-inbound] | External guardrail policy on input, output or both | OAuth client credentials | Enforce or log mode | Policy takes 60–90 s to apply |
 | [AWS Bedrock ApplyGuardrail][bedrock] | Application calls Bedrock's own guardrail | AWS IAM | Intervened or not, with assessments | Caller decides |
 | [LiteLLM][litellm] | Gateway calls vendor pre- or post-call | Per-vendor config | Per-vendor | Fail-closed by default for some vendors, configurable |
@@ -96,8 +96,9 @@ to adopt it.
    negotiate.
 2. **Latency is part of the contract.** Every request carries its deadline, and
    the caller's fail-open or fail-closed choice is declared, not implied. The
-   protocol is designed for sub-second budgets like the 1000 ms one Claude hooks
-   use.
+   protocol is designed for budgets of a few seconds or less: Claude inference
+   hooks allow 1–10,000 ms with a 5,000 ms default, and vendors recommend
+   settings as low as 1,000 ms.
 3. **Reuse before invent.** Signing, async delivery, telemetry, message formats
    and tool-call shapes come from existing standards.
 4. **Least data by default.** The caller sends only the latest turn unless the
@@ -300,6 +301,7 @@ See [whitepaper/sources.md](../whitepaper/sources.md) for the full list with
 access dates.
 
 [zs-inbound]: https://help.zscaler.com/secure-ai-users/managing-inbound-integrations
+[claude-hooks]: https://platform.claude.com/docs/en/manage-claude/inference-hooks-endpoint
 [bedrock]: https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-use-independent-api.html
 [litellm]: https://docs.litellm.ai/docs/apply_guardrail
 [portkey]: https://portkey.ai/docs/integrations/guardrails/bedrock-guardrails.md
