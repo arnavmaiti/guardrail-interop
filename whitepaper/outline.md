@@ -3,7 +3,24 @@
 **Working title:** *The N×M Guardrail Problem: Toward an Interoperable Verdict
 Protocol for AI Platforms*
 
-**Status:** outline, v1 (2026-11-25).
+**Status:** first full draft (2026-11-26). Every section below is drafted;
+next is the review pass and the PDF build.
+
+## Draft files
+
+| Section | File |
+| --- | --- |
+| Front matter and abstract | [sections/00-front-matter.md](sections/00-front-matter.md) |
+| 1 Introduction | [sections/01-introduction.md](sections/01-introduction.md) |
+| 2 Background | [sections/02-background.md](sections/02-background.md) |
+| 3 Survey | [survey/](survey/README.md) |
+| 4 Taxonomy | [sections/04-taxonomy.md](sections/04-taxonomy.md) |
+| 5 Gateway tests | [sections/05-gateway-tests.md](sections/05-gateway-tests.md) |
+| 6 Design principles | [sections/06-design-principles.md](sections/06-design-principles.md) |
+| 7 Protocol sketch | [sections/07-protocol-sketch.md](sections/07-protocol-sketch.md) |
+| 8 Open design questions | [sections/08-open-design-questions.md](sections/08-open-design-questions.md) |
+| 9 Related work | [sections/09-related-work.md](sections/09-related-work.md) |
+| 10 Conclusion | [sections/10-conclusion.md](sections/10-conclusion.md) |
 
 ## Decisions this outline follows
 
