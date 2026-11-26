@@ -6,3 +6,7 @@ updates:
       interval: weekly
     commit-message:
       prefix: chore
+    groups:
+      # One PR for all action updates, so bumps don't conflict with each other.
+      github-actions:
+        patterns: ["*"]
