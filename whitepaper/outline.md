@@ -120,6 +120,8 @@ calls), declared deadline and failure mode, auth profiles (Standard Webhooks
 signing, OAuth client credentials, mTLS), extension negotiation. One worked
 example. Explicitly labeled as a starting point, not a spec.
 
+Drafted in [sections/07-protocol-sketch.md](sections/07-protocol-sketch.md).
+
 ### 8. Open design questions
 
 The remaining open questions, framed for reviewers:
