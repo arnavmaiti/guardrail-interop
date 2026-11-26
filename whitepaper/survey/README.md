@@ -8,7 +8,7 @@ compared side by side in the taxonomy (section 4).
 | 3.1 | Claude inference hooks | [3.1-claude-inference-hooks.md](3.1-claude-inference-hooks.md) | Draft |
 | 3.2 | Databricks external service policies | [3.2-databricks-external-service-policies.md](3.2-databricks-external-service-policies.md) | Draft |
 | 3.3 | AWS Bedrock `ApplyGuardrail` | [3.3-aws-bedrock-applyguardrail.md](3.3-aws-bedrock-applyguardrail.md) | Draft |
-| 3.4 | Open-source gateways: LiteLLM, Portkey | [3.4-open-source-gateways.md](3.4-open-source-gateways.md) | Draft |
+| 3.4 | Open-source gateways: LiteLLM and Portkey (now Prisma AIRS AI Gateway) | [3.4-open-source-gateways.md](3.4-open-source-gateways.md) | Draft |
 | 3.5 | NeMo Guardrails | | Not started |
 | 3.6 | OpenGuardrails agent gateway | | Not started |
 | 3.7 | The vendor side: repeated per-platform adapters | | Not started |

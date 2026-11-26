@@ -30,7 +30,7 @@ platform.
 | [Databricks Unity Gateway][dbx-api] | External service policy on model and MCP input, output or both | OAuth client credentials | ALLOW, DENY, ASK (tool calls); enforce or log mode | Fixed 5 s deadline; always fail-closed in enforce mode |
 | [AWS Bedrock ApplyGuardrail][bedrock] | Application or gateway calls Bedrock's own guardrail | AWS identity and permissions | NONE or GUARDRAIL_INTERVENED, with masked text and assessments | Not specified; caller decides |
 | [LiteLLM Generic Guardrail API][litellm-generic] | Gateway calls guardrail pre-call, during call, post-call or logging-only | API key or static headers | NONE, BLOCKED, GUARDRAIL_INTERVENED (modify) | Configurable timeout and retries; fail-closed by default |
-| [Portkey webhook guardrail][portkey-byog] | Gateway calls webhook before or after the request | Static headers | Boolean verdict plus optional replacement body | Default 3,000 ms; fail-open on timeout and non-blocking by default |
+| [Portkey (now Prisma AIRS AI Gateway) webhook guardrail][portkey-byog] | Gateway calls webhook before or after the request | Static headers | Boolean verdict plus optional replacement body | Default 3,000 ms; fail-open on timeout and non-blocking by default |
 
 On the other side, vendors such as [Zscaler AI Guard][zs-aiguard],
 [CrowdStrike Falcon AIDR][litellm-aidr] and [Palo Alto Prisma AIRS][prisma] each
