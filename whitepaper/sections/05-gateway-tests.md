@@ -106,9 +106,11 @@ With each gateway's documented option for the opposite behavior:
 Finding 2 describes LiteLLM passing traffic on an unrecognized verdict while
 blocking every guardrail error, which may or may not be intended. Before this
 section is published, the behavior should be reported privately to the LiteLLM
-maintainers through their security policy,
-with the reproduction in [`whitepaper/experiments`](../experiments/README.md),
-and the published text should reflect their response and any fix.
+maintainers through their security policy, and the published text should
+reflect their response and any fix. A draft report with a standalone
+reproduction is in
+[`disclosures/`](../../disclosures/2026-11-litellm-unknown-verdict.md); its
+status there is the source of truth.
 
 ## Limits
 
