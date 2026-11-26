@@ -10,9 +10,8 @@ one way, that lean, so reviewers can challenge it.
 
 ### A1. Who chooses the failure mode?
 
-**Evidence.** Today the choice belongs to a platform admin (Claude), nobody
-(Databricks, fixed fail-closed), the gateway operator (LiteLLM, Portkey), an
-integration author (NeMo) or the caller (Bedrock) (section 4.7).
+**Evidence.** Today the choice belongs to a different party in almost every
+mechanism, from a platform admin to nobody at all (section 4.7).
 
 **Options.** (a) The enforcer declares it per request and the guardrail only
 sees it; (b) the guardrail can ask for fail-closed, and the enforcer may refuse
@@ -24,9 +23,8 @@ closed"?
 
 ### A2. How much context, and who decides?
 
-**Evidence.** Full transcript (Claude), last message (Portkey), bare blocks
-(Bedrock), whatever the caller sent (Databricks) (section 4.4). Large bodies are
-themselves a failure path (section 3.1).
+**Evidence.** Context ranges from a full transcript to bare content blocks
+(section 4.4), and large bodies are themselves a failure path (section 3.1).
 
 **Options.** Latest turn by default with a discovery-declared need for more;
 always full history; a sliding window by size.
@@ -80,9 +78,7 @@ extension; split requests to one tool call each.
 ### B3. Streaming output
 
 **Evidence.** No surveyed mechanism enforces on streamed output the way it does
-on complete output: snapshot checks (Databricks), informational only (Portkey),
-transforms skipped (NeMo), streams excluded by configuration (LiteLLM)
-(section 4.8).
+on complete output (section 4.8).
 
 **Options.** Chunked checks with a hold-back window; check only on completion
 and retract; leave to an extension once one design proves itself.
@@ -90,7 +86,9 @@ and retract; leave to an extension once one design proves itself.
 ### B4. Privacy obligations
 
 **Evidence.** Checks carry raw prompts, tool arguments and results (sections
-3.1, 3.2); Databricks warns that caller tags can contain sensitive identifiers;
+3.1, 3.2); Databricks warns that caller tags sent to the guardrail can contain
+sensitive identifiers
+([API reference](https://docs.databricks.com/aws/en/data-governance/unity-catalog/service-policies/external-policy-api));
 OpenGuardrails masks secrets before they leave the machine (section 3.6).
 
 **Options.** Discovery declares retention and processing location; requests can
@@ -113,8 +111,8 @@ protocol.
 ### B6. Compatibility with existing generic APIs
 
 **Evidence.** LiteLLM's Generic Guardrail API is the closest prior art
-(section 3.4), and Databricks' external policy API has a large installed base
-(section 3.2).
+(section 3.4), and Databricks' external policy API is a complete contract on a
+major data platform (section 3.2).
 
 **Options.** Make GIP's core a superset that maps to each without loss; accept
 some loss and document it; ask their maintainers to co-design.

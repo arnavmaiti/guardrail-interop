@@ -2,8 +2,7 @@
 
 As of 2026-11-25. Section 4 showed that failure behavior differs by deployment
 on paper. This section checks it in practice: the same scripted guardrail was
-placed behind two open-source gateways, LiteLLM and Portkey (now Prisma AIRS AI
-Gateway), and made to answer correctly, late, with an error, or with something
+placed behind two open-source gateways, LiteLLM and Portkey, and made to answer correctly, late, with an error, or with something
 the gateway does not understand. The question for each case is simple: **did
 the prompt reach the model?**
 
@@ -58,15 +57,17 @@ With each gateway's documented option for the opposite behavior:
 ## Findings
 
 1. **The documented defaults hold, and they are opposite.** With no options
-   set, every guardrail failure blocked the request in LiteLLM and let it
-   through in Portkey. An operator who moves the same guardrail from one
+   set, every guardrail error (slow answer, HTTP 500, non-JSON body,
+   unreachable endpoint) blocked the request in LiteLLM and let it through in
+   Portkey. An operator who moves the same guardrail from one
    gateway to the other silently changes what happens when it fails.
 2. **An unrecognized verdict was treated as allow in both gateways.** For
    Portkey this matches its fail-open default. For LiteLLM it does not: an
    `action` value outside `NONE`, `BLOCKED` and `GUARDRAIL_INTERVENED` let the
    original prompt reach the model, with no fail-open warning in the logs,
-   although LiteLLM's documented default is fail-closed and every other failure
-   in these tests was blocked. A guardrail that adds a new verdict, or a version
+   while every guardrail error in these tests was blocked. LiteLLM documents
+   fail-closed behavior for guardrail errors; the documentation read does not
+   say whether an unrecognized action counts as one. A guardrail that adds a new verdict, or a version
    mismatch between guardrail and gateway, would pass traffic unchecked.
 3. **Without a timeout, LiteLLM waits for the guardrail.** With no `timeout`
    configured, LiteLLM waited the full 60 seconds and then enforced the deny.
@@ -74,9 +75,10 @@ With each gateway's documented option for the opposite behavior:
    tests did not find an upper bound.
 4. **Portkey's default timeout is about 3 seconds, and it fails open.** The
    slow guardrail was abandoned after 3,004 ms and the prompt reached the model,
-   matching Portkey's documented 3,000 ms default and fail-open behavior. Any
-   way of slowing the guardrail beyond 3 seconds (for example, very large
-   inputs) bypasses it under default settings.
+   matching Portkey's documented 3,000 ms default and fail-open behavior. Under
+   default settings, anything that slows the guardrail beyond 3 seconds lets
+   the request through; whether an attacker can do that in practice, for
+   example with very large inputs, was not tested.
 5. **Fail-open options cover more than their names suggest.** LiteLLM's
    `unreachable_fallback: fail_open` also let a slow guardrail's request
    through after a timeout. This matches its documentation (network errors and
@@ -93,18 +95,18 @@ With each gateway's documented option for the opposite behavior:
   guardrail cannot find out.
 - **The deadline belongs in the request.** One gateway waited 60 seconds; the
   other gave up after 3. A guardrail cannot plan its work without knowing which.
-- **Unknown verdicts need a defined, safe meaning.** The "unknown means safe"
-  principle in [`docs/vision.md`](../../docs/vision.md#design-principles) is not
-  hypothetical: both gateways tested pass traffic on a verdict they do not
-  understand.
-- **The conformance kit should include exactly these cases.** Every row in the
+- **Unknown verdicts need a defined, safe meaning.** Section 6 (P5) makes an
+  unknown verdict a failure rather than an allow; both gateways tested pass
+  traffic on a verdict they do not understand.
+- **A conformance kit (section 7) should include exactly these cases.** Every row in the
   tables above is a candidate conformance test.
 
 ## Responsible disclosure
 
-Finding 2 describes LiteLLM behaving differently from its documented
-fail-closed default. Before this section is published, the behavior should be
-reported privately to the LiteLLM maintainers through their security policy,
+Finding 2 describes LiteLLM passing traffic on an unrecognized verdict while
+blocking every guardrail error, which may or may not be intended. Before this
+section is published, the behavior should be reported privately to the LiteLLM
+maintainers through their security policy,
 with the reproduction in [`whitepaper/experiments`](../experiments/README.md),
 and the published text should reflect their response and any fix.
 

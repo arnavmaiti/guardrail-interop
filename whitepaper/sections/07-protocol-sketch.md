@@ -101,6 +101,22 @@ The guardrail always answers with HTTP 200 and a verdict body:
 `evidence` is opaque to the enforcer and recorded for audit only; nothing may
 depend on it (P9).
 
+A `modify` verdict replaces whole messages, the simplest form every
+modify-capable enforcer can apply (section 8, A3):
+
+```json
+{
+  "gip": "0.1",
+  "id": "chk_01JF6X9M4R",
+  "decision": "modify",
+  "modifications": [
+    { "message": 0, "content": [ { "type": "text", "text": "My card number is [REDACTED]. Please refund me." } ] }
+  ],
+  "reason": { "user": "A payment card number was removed before sending." },
+  "evidence": { "ref": "eval_7732" }
+}
+```
+
 ## Failure rules
 
 - Any response other than HTTP 200 with a parseable verdict is a **failure**,

@@ -17,7 +17,7 @@ verdict comes back. It says nothing about how a guardrail decides.
 
 **Evidence.** Every surveyed mechanism already separates the two: the platform
 or gateway owns enforcement and the guardrail owns detection (sections 3.1 to
-3.6). The 61 duplicated integrations in section 3.7 are all about the call; none
+3.6). The 64 duplicated integrations in section 3.7 are all about the call; none
 exists because vendors disagree about how a call should look *after* a decision
 is made.
 
@@ -30,10 +30,9 @@ benchmark claims in the core.
 deny with a reason, and modify. Everything else is a named, versioned
 extension that both sides must agree to use.
 
-**Evidence.** Allow and deny with a reason appear in all seven mechanisms;
-modify appears in five (section 4.3). Other concepts appear in only one or two:
-"ask the user" (Databricks, OpenGuardrails), observe-only as a verdict rather
-than a mode, per-tool-call verdicts.
+**Evidence.** Allow and deny appear in all seven mechanisms, a reason with a
+deny in six, and modify in five (section 4.3). Other outcomes appear in only
+two: "ask the user" (Databricks, OpenGuardrails).
 
 **Rules out.** A large verdict vocabulary in v0.1, and any verdict a party may
 receive without having agreed to it.
@@ -43,11 +42,12 @@ receive without having agreed to it.
 **Rule.** Every request carries the time the enforcer will wait, so the
 guardrail can plan its work and give up deliberately instead of being cut off.
 
-**Evidence.** Budgets range from Portkey's 3-second default to a 30-second
-default in one NeMo integration, with Claude and Databricks at 5 seconds, and
-are set by different parties (section 4.6). With no timeout configured, LiteLLM
-waited a full 60 seconds for a slow guardrail (section 5). In no surveyed
-mechanism is the budget visible to the guardrail.
+**Evidence.** Deadlines range from Portkey's 3-second default to a 30-second
+default in one NeMo integration, with Claude (configurable, default 5 seconds)
+and Databricks (fixed at 5 seconds) between, and are set by different parties
+(section 4.6). With no timeout configured, LiteLLM waited the full 60 seconds a
+test guardrail took (section 5). In no surveyed mechanism is the deadline
+visible to the guardrail.
 
 **Rules out.** Deadlines that exist only in enforcer configuration.
 
@@ -57,9 +57,10 @@ mechanism is the budget visible to the guardrail.
 verdict arrives in time: block, proceed, or proceed and record the request as
 unchecked. The guardrail can see this choice, and operators can audit it.
 
-**Evidence.** With default settings, every guardrail failure blocked the request
-in LiteLLM and let it through in Portkey (section 5). Across the survey, three
-mechanisms fail open by default, three fail closed, and one leaves it to the
+**Evidence.** With default settings, every guardrail error blocked the request
+in LiteLLM and let it through in Portkey (section 5). Across the survey, two
+mechanisms fail open by default, two fail closed, one fails closed only when
+configured with a model, one leaves it to each integration and one to the
 caller (section 4.7), each with its own vocabulary. OpenGuardrails' practice of
 logging unjudged actions as unjudged (section 3.6) shows a third option that
 is neither silent pass nor block.
@@ -105,7 +106,8 @@ format.
 **Evidence.** Databricks forwards model bodies in any of 10 API formats, so each
 vendor must parse all of them (section 3.2). LiteLLM already normalizes content
 for its own generic API, and Portkey forwards raw bodies (section 3.4). A
-vendor supporting both platforms parses eleven payload formats for one decision.
+vendor supporting both Claude and Databricks parses eleven payload formats for
+one decision.
 
 **Rules out.** Passing raw provider bodies as the only representation.
 
@@ -115,10 +117,8 @@ vendor supporting both platforms parses eleven payload formats for one decision.
 window, or full history) and the guardrail can ask for more. The enforcer sends
 the least that the agreed policy needs.
 
-**Evidence.** Claude always sends the full transcript, with bodies allowed up to
-64 MiB; Portkey's checks evaluate the last message; Bedrock sees bare content
-blocks; Databricks sends whatever the caller sent (section 4.4). A guardrail
-cannot tell which it received. Large bodies are also a failure path: Claude's
+**Evidence.** What a guardrail receives ranges from a full transcript to bare
+content blocks, and it cannot tell which it received (section 4.4). Large bodies are also a failure path: Claude's
 own docs warn that common web-server limits reject large transcripts, which
 under fail-open lets them through unchecked (section 3.1).
 
@@ -155,10 +155,10 @@ signing or telemetry scheme; they needed agreement on the verdict.
 can run against an enforcer or a guardrail.
 
 **Evidence.** Section 5's 27 cases are already conformance tests in all but name:
-each checks a behavior that documentation alone did not reliably predict. Three
-of the six findings in section 5 (the unknown verdict, LiteLLM's unbounded wait,
-Portkey's blocking inline hooks) were behaviors the documentation did not
-describe.
+each checks a behavior from outside, against what the documentation says. Most
+confirmed the documentation, but three of the six findings in section 5 (the
+unknown verdict, LiteLLM's long wait with no timeout set, Portkey's blocking
+inline hooks) were behaviors the documentation read did not describe.
 
 **Rules out.** Requirements that cannot be checked from outside.
 
@@ -166,9 +166,9 @@ describe.
 
 | Principle | Main evidence |
 | --- | --- |
-| P1 Standardize the call, not the decision | 61 duplicated integrations (3.7) |
-| P2 Small core, explicit extensions | Allow/deny universal, modify in 5 of 7 (4.3) |
-| P3 Deadline travels with the request | 3 s to 60 s budgets, never visible (4.6, 5) |
+| P1 Standardize the call, not the decision | 64 duplicated integrations (3.7) |
+| P2 Small core, explicit extensions | Allow/deny in 7 of 7, reason in 6, modify in 5 (4.3) |
+| P3 Deadline travels with the request | 3 s to 30 s defaults, never visible (4.6, 5) |
 | P4 Failure handling is declared | Opposite defaults in practice (5) |
 | P5 Failure is never a verdict; unknown is never allow | Unknown verdicts passed in both gateways (5) |
 | P6 Agent actions are first-class | 5 of 7 check tool calls (4.2) |
