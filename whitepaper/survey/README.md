@@ -1,7 +1,10 @@
-# Survey of integration mechanisms (whitepaper section 3)
+# Appendix A: Full survey entries
 
-One file per mechanism, each following the template below so they can be
-compared side by side in the taxonomy (section 4).
+The whitepaper's body carries a condensed survey in
+[section 3](../sections/03-survey.md). This appendix holds the full entries it
+summarizes: one file per mechanism, each following the template below so they
+can be compared side by side in the taxonomy (section 4). Appendix entry A.N
+corresponds to file 3.N.
 
 | # | Mechanism | File | Status |
 | --- | --- | --- | --- |

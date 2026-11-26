@@ -84,9 +84,10 @@ These define parts of the exchange and are reused rather than replaced.
 - **The [OWASP GenAI Security Project](https://genai.owasp.org/)**, which grew
   out of the OWASP Top 10 for LLM Applications, publishes risk lists and guidance,
   including a Top 10 for agentic applications. It is guidance, not a protocol.
-- **CoSAI** works on agent identity, model signing, MCP security and incident
-  response, and **MOSAIC** coordinates terminology across AI security
-  frameworks (see `docs/vision.md`). Neither has published work on a guardrail
+- **[CoSAI](https://www.coalitionforsecureai.org/cosai-year-2-the-future-of-agentic-security/)**
+  works on agent identity, model signing, MCP security and incident response,
+  and **[MOSAIC](https://www.sans.org/press/announcements/global-ai-security-standard-organizations-gather-mosaic-reduce-fragmentation)**
+  coordinates terminology across AI security frameworks. Neither has published work on a guardrail
   verdict contract that we found.
 
 ## Summary

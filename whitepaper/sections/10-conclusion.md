@@ -1,14 +1,11 @@
 # 10. Conclusion and call for collaborators
 
 Platforms, gateways and frameworks have each opened a door for external
-guardrails, and each door is a different shape. The survey in this paper found
-seven mechanisms that agree on almost nothing beyond "allow" and "deny": not on
-authentication, not on deadlines, not on how much of the conversation a
-guardrail sees, and not on what happens when a guardrail fails. The same 24
-vendors appear as 61 separate integrations in four catalogs alone. And the
-differences are not cosmetic: with default settings, the same guardrail failure
-was blocked by one gateway and passed by another, and a verdict neither gateway
-understood was treated as an allow by both.
+guardrails, and each door is a different shape. The seven mechanisms surveyed
+agree on allow and deny, and mostly on modify, but not on authentication,
+deadlines, how much of the conversation a guardrail sees, or what happens when
+a guardrail fails, and the same vendors are integrated again and again
+(section 3.7). Section 5 showed that the differences are not cosmetic.
 
 The fix this paper proposes is deliberately narrow: standardize the call, not
 the decision. A small contract in which every request carries its deadline and
@@ -35,6 +32,7 @@ yet settle.
 
 The survey, the test bed, the results and this paper live in the project
 repository, together with a proposal process for changing the protocol. Each
-open question in section 8 is tracked as an issue. Proposals, corrections to the
+open question in section 8 will be tracked as an issue when the repository
+opens. Proposals, corrections to the
 survey and new test cases are all welcome; the project's goal is a neutral home
 for the protocol once it has maintainers from more than one organization.

@@ -68,6 +68,6 @@ Any enforcer that waits on an external guardrail must decide what to do when no
 usable answer arrives in time. **Fail-closed** blocks the request, protecting
 against unchecked content at the cost of availability. **Fail-open** lets it
 through, protecting availability at the cost of letting unchecked content pass.
-Neither is always right; the problem this paper documents is that the choice is
-made differently, under different names and with different defaults, in every
-mechanism, and is invisible to the guardrail (sections 4.7 and 5).
+Neither is always right; the problem this paper documents is that the choice
+varies across mechanisms, under different names and with different defaults,
+and is invisible to the guardrail (sections 4.7 and 5).

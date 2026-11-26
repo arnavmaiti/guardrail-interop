@@ -12,7 +12,7 @@ Mechanisms compared:
 | Databricks | Databricks external service policies | [3.2](../survey/3.2-databricks-external-service-policies.md) |
 | Bedrock | AWS Bedrock `ApplyGuardrail` | [3.3](../survey/3.3-aws-bedrock-applyguardrail.md) |
 | LiteLLM | LiteLLM Generic Guardrail API | [3.4](../survey/3.4-open-source-gateways.md) |
-| Portkey | Portkey (now Prisma AIRS AI Gateway) webhook guardrail | [3.4](../survey/3.4-open-source-gateways.md) |
+| Portkey | Portkey webhook guardrail | [3.4](../survey/3.4-open-source-gateways.md) |
 | NeMo | NVIDIA NeMo Guardrails | [3.5](../survey/3.5-nemo-guardrails.md) |
 | OpenGuardrails | OpenGuardrails agent gateway | [3.6](../survey/3.6-openguardrails-agent-gateway.md) |
 
@@ -39,7 +39,7 @@ Mechanisms compared:
 | Bedrock | AWS identity and permissions | Caller's own | Not specified | Caller |
 | LiteLLM | API key or static headers | Configurable, with retries | **Fail closed** | Gateway operator |
 | Portkey | Static headers | Default 3,000 ms | **Fail open** on timeout | Gateway operator |
-| NeMo | Per integration | Per integration (for example 30 s) | Per integration (for example fail open) | Integration author |
+| NeMo | Per integration | Per integration (one documented default: 30 s) | Per integration (one documented default: fail open) | Integration author |
 | OpenGuardrails | Local loopback | Not documented | **Fail closed** with a model connected; unjudged and logged without one | User config |
 
 ### Coverage
@@ -50,7 +50,7 @@ Mechanisms compared:
 | Databricks | Yes, MCP before and after the tool runs | Yes | Repeated checks on snapshots | Log mode |
 | Bedrock | No | Yes (`OUTPUT`) | Caller's choice | Not part of API |
 | LiteLLM | Yes, definitions and calls | Yes | Can be scoped on or off | `logging_only` |
-| Portkey | Only inside raw JSON | Yes | Output checks informational only | Async, non-deny (the default) |
+| Portkey | Only inside raw JSON | Yes | Output checks informational only | Async and non-deny by default for saved guardrails; inline hooks blocked in tests (section 5) |
 | NeMo | Tool rails; hooks server for coding agents | Yes | Transforms not applied | Not covered in sources read |
 | OpenGuardrails | Core use case | Yes (tool calls in replies) | Per protocol, with caveats | Not documented |
 
@@ -58,12 +58,12 @@ Mechanisms compared:
 
 ### 4.1 Call direction
 
-Three topologies appear: a **platform calling out** to a guardrail (Claude,
-Databricks), a **gateway or app calling** a guardrail (Bedrock, LiteLLM,
-Portkey, NeMo integrations), and an **inline proxy** that is itself the
-guardrail (OpenGuardrails). A shared protocol only needs to describe the call
-between an enforcer and a decider; all three topologies fit if the protocol
-does not assume which side is the "platform".
+Four placements appear (section 2.3): a **platform callback** to a guardrail
+(Claude, Databricks), a **gateway side-call** (LiteLLM, Portkey), a **guardrail
+service** the application calls and enforces itself (Bedrock), and an
+**in-process or inline** guardrail (NeMo, OpenGuardrails). A shared protocol
+only needs to describe the call between an enforcer and a decider; all four
+fit if the protocol does not assume which side starts the call.
 
 ### 4.2 Phase
 
@@ -80,11 +80,12 @@ prompt frame).
 | --- | --- |
 | Allow | All seven |
 | Deny or block | All seven |
+| A reason with a deny | Six of seven (Portkey returns only `true` or `false`) |
 | Modify, redact or transform | Bedrock, LiteLLM, Portkey, NeMo, OpenGuardrails (not Claude, not Databricks) |
 | Ask the user | Databricks (`ASK`), OpenGuardrails ("your decision") |
 | Observe only | Claude, Databricks, LiteLLM, Portkey, as a mode rather than a verdict |
 
-Allow and deny are universal. Modify is common but missing from both platform
+Allow and deny are universal, and six of seven carry a reason. Modify is common but missing from both platform
 hooks. "Ask the user" appears independently in two designs, both for tool
 calls.
 
@@ -104,9 +105,11 @@ Portkey, NeMo integrations). Only Claude signs the request body.
 
 ### 4.6 Deadline
 
-Budgets range from 3 seconds (Portkey default) to 30 seconds (one NeMo
-integration's default), are set by different parties, and are never sent to the
-guardrail in the request. A guardrail cannot adapt its work to the time left.
+Deadlines are configurable from 1 ms to 10 s at Claude (default 5 s), fixed at
+5 s at Databricks, and default to 3 s at Portkey and 30 s in one NeMo
+integration; LiteLLM has a configurable timeout, and with none set it waited
+60 seconds for a slow test guardrail (section 5). They are set by different
+parties and are never sent to the guardrail in the request. A guardrail cannot adapt its work to the time left.
 
 ### 4.7 Failure behavior
 
@@ -115,8 +118,10 @@ deployed:
 
 | Default when the guardrail fails | Mechanisms |
 | --- | --- |
-| Request proceeds (fail open) | Claude, Portkey, NeMo's CrowdStrike AIDR integration |
-| Request blocked (fail closed) | Databricks (fixed), LiteLLM, OpenGuardrails with a model |
+| Request proceeds (fail open) | Claude, Portkey |
+| Request blocked (fail closed) | Databricks (fixed), LiteLLM |
+| Blocked only when configured with a model | OpenGuardrails (otherwise logged as unjudged) |
+| Chosen by each integration | NeMo (one documented integration fails open) |
 | Left to the caller | Bedrock |
 
 Each mechanism also uses its own words for the choice ("Allow the request" /
@@ -142,11 +147,10 @@ unknown API format.
 
 ## What the taxonomy implies
 
-1. **The core is already agreed.** Allow, deny and a reason exist everywhere;
-   modify exists in five of seven.
+1. **The core is already agreed.** Allow and deny exist everywhere, a reason in
+   six of seven, and modify in five of seven.
 2. **The operational contract is where interoperability breaks.** Deadline,
-   failure mode and auth differ in every mechanism, and none is visible to the
-   guardrail. These are the parts a protocol most needs to make explicit.
+   failure mode and auth vary widely, and none is visible to the guardrail. These are the parts a protocol most needs to make explicit.
 3. **Agent actions need verdicts that chat does not.** Tool calls bring "ask
    the user" and structured reasons an agent can act on.
 4. **Streaming needs its own design.** No surveyed mechanism has a complete

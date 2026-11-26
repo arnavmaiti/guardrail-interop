@@ -14,17 +14,20 @@ request format, its own verdict vocabulary, its own authentication, its own
 deadline and its own answer to the question that matters most for security:
 **what happens when the guardrail does not answer?** Every guardrail vendor
 therefore writes and maintains one integration per platform. In four public
-catalogs alone, 24 guardrail vendors appear as **61 separate integrations**
-(section 3.7). That is an N×M problem, and like other N×M problems in
-infrastructure, it is solved by a shared contract rather than by more adapters.
+catalogs alone, the 25 guardrail vendors listed in two or more of them account
+for **64 separate integrations** (section 3.7). That is an N×M problem, and
+like other N×M problems in infrastructure, it is solved by a shared contract
+rather than by more adapters.
 
 The cost is not only engineering effort. Because each integration encodes its
 own failure behavior, the same guardrail can protect a request in one
-deployment and silently let it through in another. Our tests show this
-directly: placed behind two widely used open-source gateways with default
-settings, the same scripted guardrail's failures were blocked by one gateway
-and passed by the other, and a verdict neither gateway recognized was treated
-as an allow by both (section 5).
+deployment and let it through in another. Section 5 tests this behind two
+open-source gateways.
+
+This paper proposes such a contract. We call it the **Guardrail Interop
+Protocol (GIP)**, a working name; section 7 sketches it, and a **conformance
+kit** (a set of tests any implementation can run) would check that enforcers
+and guardrails behave as it requires.
 
 ## Contributions
 
