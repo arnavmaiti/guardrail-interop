@@ -1,0 +1,21 @@
+name: Open question
+description: A design or project decision that needs discussion
+labels: ["kind/question"]
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: Question
+      description: The decision to make, in one or two sentences.
+    validations:
+      required: true
+  - type: textarea
+    id: options
+    attributes:
+      label: Options
+      description: The realistic choices and their trade-offs.
+  - type: textarea
+    id: sources
+    attributes:
+      label: Evidence
+      description: Public sources that bear on the decision.

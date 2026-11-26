@@ -1,0 +1,27 @@
+# Sources
+
+Every factual claim in the whitepaper and design docs must trace to a public
+source listed here. Add the date you accessed it. Vendor marketing is marked as
+such and is never the only source for a technical claim.
+
+| Source | What it supports | Type | Accessed |
+| --- | --- | --- | --- |
+| [Zscaler: Managing Inbound Integrations](https://help.zscaler.com/secure-ai-users/managing-inbound-integrations) | Claude inference hooks setup (HMAC `whsec_` secret, 1000 ms timeout, enforce verdicts); Databricks external guardrail setup (OAuth client credentials, input/output phase, log mode, 60–90 s apply delay) | Vendor docs | 2026-11-25 |
+| [AWS: Use the ApplyGuardrail API](https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-use-independent-api.html) | Bedrock's standalone guardrail API | Vendor docs | 2026-11-25 |
+| [LiteLLM: apply_guardrail](https://docs.litellm.ai/docs/apply_guardrail) | LiteLLM's guardrail endpoint and hook modes | Project docs | 2026-11-25 |
+| [LiteLLM: CrowdStrike AIDR](https://docs.litellm.ai/docs/proxy/guardrails/crowdstrike_aidr) | AIDR integration; configurable fail-open/fail-closed | Project docs | 2026-11-25 |
+| [LiteLLM: Bedrock guardrails](https://docs.litellm.ai/docs/proxy/guardrails/bedrock) | Gateway calling Bedrock ApplyGuardrail pre/post call | Project docs | 2026-11-25 |
+| [Portkey: Bedrock guardrails](https://portkey.ai/docs/integrations/guardrails/bedrock-guardrails.md) | Portkey's per-vendor guardrail config | Vendor docs | 2026-11-25 |
+| [Portkey: CrowdStrike AIDR](https://portkey.ai/docs/aigw/integrations/guardrails/crowdstrike-aidr.md) | Same vendor as a separate Portkey adapter | Vendor docs | 2026-11-25 |
+| [NVIDIA NeMo Guardrails: CrowdStrike AIDR](https://docs.nvidia.com/nemo/guardrails/latest/configure-guardrails/guardrail-catalog/third-party/crowdstrike-aidr) | Same vendor as a separate NeMo adapter | Project docs | 2026-11-25 |
+| [TrueFoundry: Zscaler AI Guard](https://www.truefoundry.com/docs/ai-gateway/zscaler-ai-guard.md) | Same vendor as a separate gateway adapter | Vendor docs | 2026-11-25 |
+| [Zscaler AI Guard for Apps](https://www.zscaler.com/products-and-solutions/ai-guard-for-apps) | AI Guard as a runtime guardrail product | Vendor marketing | 2026-11-25 |
+| [Zscaler + NVIDIA NeMo Guardrails blog](https://www.zscaler.com/blogs/partner/securing-genai-applications-zscaler-ai-guard-and-nvidia-nemo-guardrails) | AI Guard NeMo integration | Vendor marketing | 2026-11-25 |
+| [Palo Alto: Prisma AIRS AI Gateway guardrails](https://docs.paloaltonetworks.com/prisma-airs/ai-gateway/ai-gateway-guardrails) | Prisma AIRS inline guardrails and API intercept | Vendor docs | 2026-11-25 |
+| [CrowdStrike: Falcon AIDR GA](https://www.crowdstrike.com/en-us/blog/crowdstrike-secures-growing-ai-attack-surface-with-falcon-aidr) | AIDR general availability | Vendor marketing | 2026-11-25 |
+| [Standard Webhooks spec](https://raw.githubusercontent.com/standard-webhooks/standard-webhooks/main/spec/standard-webhooks.md) | Webhook headers, HMAC-SHA256, `whsec_` secrets, timestamp tolerance | Spec | 2026-11-25 |
+| [OpenGuardrails repo](https://github.com/openguardrails/openguardrails) | Open-source agent guardrail; Higress gateway plug-in; agent verdict types | Project repo | 2026-11-25 |
+| [OpenGuardrails paper (arXiv 2510.19169)](https://arxiv.org/abs/2510.19169) | Open-source guardrail model and platform | Paper | 2026-11-25 |
+| [CoSAI: Year 2, agentic security](https://www.coalitionforsecureai.org/cosai-year-2-the-future-of-agentic-security/) | CoSAI scope; no guardrail-verdict workstream found | Standards body | 2026-11-25 |
+| [SANS: MOSAIC coordination group](https://www.sans.org/press/announcements/global-ai-security-standard-organizations-gather-mosaic-reduce-fragmentation) | MOSAIC scope (taxonomy, not protocol) | Press release | 2026-11-25 |
+| [TechCrunch: CrowdStrike to acquire Zscaler](https://techcrunch.com/2026/11/23/crowdstrike-to-acquire-zscaler-for-44-billion/) | Context for the conflict-of-interest risk only; not whitepaper content | News | 2026-11-25 |

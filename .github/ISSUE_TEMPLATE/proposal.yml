@@ -1,0 +1,22 @@
+name: Spec change idea
+description: Propose a change to the spec before writing a full GEP
+labels: ["kind/proposal", "area/spec"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What is missing or wrong today? Cite public sources.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Proposed direction
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Project rules
+      options:
+        - label: This does not add detection logic, policy language or vendor ranking
+          required: true
