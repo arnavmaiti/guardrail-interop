@@ -109,10 +109,9 @@ test bed in [experiments/](experiments/README.md).
 
 ### 6. Design principles for an interoperable verdict protocol
 
-Taken from [docs/vision.md](../docs/vision.md#design-principles), each tied to
-a finding in sections 3–5: small core with explicit extensions, deadline in the
-contract, reuse before invent, least data by default, transport-neutral core,
-unknown means safe, conformance tests for every MUST.
+Eleven principles, each tied to a finding in sections 3–5. Drafted in
+[sections/06-design-principles.md](sections/06-design-principles.md); the
+summary list in [docs/vision.md](../docs/vision.md#design-principles) follows it.
 
 ### 7. Protocol sketch
 

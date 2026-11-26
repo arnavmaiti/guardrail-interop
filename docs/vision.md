@@ -90,25 +90,33 @@ to adopt it.
 
 ## Design principles
 
-1. **Small core, explicit extensions.** The core covers allow, deny, modify and
-   log for prompts, responses and agent tool calls. Everything else (streaming,
-   images, other modalities) is a named, versioned extension that parties
-   negotiate.
-2. **Latency is part of the contract.** Every request carries its deadline, and
-   the caller's fail-open or fail-closed choice is declared, not implied. The
-   protocol is designed for budgets of a few seconds or less: Claude inference
-   hooks allow 1–10,000 ms with a 5,000 ms default, and vendors recommend
-   settings as low as 1,000 ms.
-3. **Reuse before invent.** Signing, async delivery, telemetry, message formats
-   and tool-call shapes come from existing standards.
-4. **Least data by default.** The caller sends only the latest turn unless the
-   guardrail asks for more context, and can mark fields as redacted.
-5. **Transport-neutral core.** The schema is defined once; HTTP+JSON is the first
-   binding, with gRPC and an Envoy external-processing binding later.
-6. **Unknown means safe.** A party that doesn't understand an extension or
-   verdict type falls back to a defined, safe default.
-7. **Conformance or it didn't happen.** Every MUST in the spec has a test in the
-   conformance kit.
+The principles below are argued from the survey and test evidence in
+[whitepaper section 6](../whitepaper/sections/06-design-principles.md).
+
+1. **Standardize the call, not the decision.** No detection logic, categories
+   or policy language in the protocol.
+2. **A small core that already exists, and explicit extensions.** Core verdicts
+   are allow, deny with a reason, and modify, for prompts, responses and agent
+   tool calls. Everything else is a named, versioned extension both sides agree
+   to use. Observe-only is an enforcer mode, not a verdict.
+3. **The deadline travels with the request.** The guardrail sees how long the
+   enforcer will wait.
+4. **Failure handling is declared, not implied.** Each request states whether
+   the enforcer will block, proceed, or proceed and record the request as
+   unchecked when no valid verdict arrives.
+5. **A failure is never a verdict, and an unknown verdict is never an allow.**
+6. **Agent actions are first-class,** with tool provenance on every tool call.
+7. **Normalize content once, at the edge.** One documented message format;
+   adapters translate platform formats into it.
+8. **Context is explicit and minimal by default.** The request says how much
+   conversation it carries, and the guardrail can ask for more.
+9. **Separate the decision from its presentation.** Decision, reason and
+   opaque audit evidence are separate fields.
+10. **Reuse existing standards for everything that is not the verdict:**
+    signing, credentials, async delivery, telemetry, tool descriptions. The
+    schema is defined once; HTTP+JSON is the first binding, with gRPC and an
+    Envoy external-processing binding later.
+11. **Every MUST has a test** in the conformance kit.
 
 ## Scope and components
 
@@ -269,8 +277,8 @@ These need a decision before the whitepaper outline is final; the ones marked
 
 ### Protocol
 
-- [ ] (WP) Verdict set in the core: allow, deny, modify and log only, or also
-      "escalate to a human"
+- [ ] (WP) Verdict set in the core: allow, deny and modify only (observe-only is
+      an enforcer mode), or also "escalate to a human"
 - [ ] (WP) Agent-specific verdicts: "ask the user" as distinct from "unsafe", and
       a structured reason the agent can act on to try something else (seen in
       OpenGuardrails' agent gateway)
