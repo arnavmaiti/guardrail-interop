@@ -2,11 +2,15 @@
 
 | Field | Value |
 | --- | --- |
-| Status | provisional |
+| Status | withdrawn |
 | Authors | @arnavmaiti |
 | Created | 2026-11-29 |
 | Spec version | 0.1 (draft) |
 | Supersedes | n/a |
+
+> **Withdrawn (November 2026).** The protocol work stopped because the
+> [OWASP Agent Control Standard](https://github.com/GenAI-Security-Project/agent-control-standard)
+> covers the same exchange. This proposal is kept for the record.
 
 ## Summary
 

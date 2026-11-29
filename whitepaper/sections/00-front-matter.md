@@ -2,15 +2,24 @@
 
 **Author:** Arnav Maiti
 
-**Status:** draft, not for distribution.
+**Status:** archived experiment, November 2026.
 
-> **Affiliation and disclosure (to be confirmed before publication).** The
+> **Status: archived experiment, November 2026.** This paper records an
+> experiment; work on the protocol it proposes has stopped and it is not a
+> standard. After it was drafted, a recheck of sources found that the
+> [OWASP Agent Control Standard](https://github.com/GenAI-Security-Project/agent-control-standard)
+> already defines a vendor-neutral wire contract for this kind of exchange, so
+> the paper's claim that none exists no longer holds (see section 9.5). The
+> survey, taxonomy and test results stand as of their stated dates.
+
+<!-- two separate notes -->
+
+> **Affiliation and disclosure.** The
 > author works at Zscaler on its AI Guard product; CrowdStrike announced an
 > agreement to acquire Zscaler on 2026-11-23. Both companies' guardrail products
 > appear in this paper. The paper is written in a personal capacity, uses only
 > public sources, and does not represent the views of Zscaler, CrowdStrike or
-> any other organization. Final wording depends on the employer approval
-> tracked in the project's vision document.
+> any other organization.
 
 ## Abstract
 
@@ -33,4 +42,4 @@ which every request declares its deadline and failure behavior and anything
 unknown is a failure rather than an allow, and list the open questions for
 platforms, gateways, guardrail vendors and security teams to resolve together.
 
-*Draft written 2026-11-26; to be revised once sections 1 to 10 are final.*
+*Written 2026-11-26; status note added 2026-11-29.*

@@ -101,16 +101,13 @@ With each gateway's documented option for the opposite behavior:
 - **A conformance kit (section 7) should include exactly these cases.** Every row in the
   tables above is a candidate conformance test.
 
-## Responsible disclosure
+## Note on finding 2
 
 Finding 2 describes LiteLLM passing traffic on an unrecognized verdict while
-blocking every guardrail error, which may or may not be intended. Before this
-section is published, the behavior should be reported privately to the LiteLLM
-maintainers through their security policy, and the published text should
-reflect their response and any fix. A draft report with a standalone
-reproduction is in
-[`disclosures/`](../../disclosures/2026-11-litellm-unknown-verdict.md); its
-status there is the source of truth.
+blocking every guardrail error, which may or may not be intended. It has not
+yet been raised with the LiteLLM maintainers. A write-up with a standalone
+reproduction is in [`findings/`](../../findings/litellm-unknown-verdict.md),
+and its status there is the source of truth.
 
 ## Limits
 

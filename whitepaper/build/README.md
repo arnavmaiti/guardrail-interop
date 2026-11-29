@@ -36,9 +36,17 @@ git tag -a whitepaper-v0.1 -m "Whitepaper v0.1"
 git push origin whitepaper-v0.1
 ```
 
-Releases are permanent links, so tag only a version you are ready to share,
-and follow the disclosure rules in [`disclosures/`](../../disclosures/README.md)
-before a release or the repository becomes public.
+Releases are permanent links, so tag only a version you are ready to share.
+
+## The committed PDF
+
+[`whitepaper/guardrail-interop-whitepaper.pdf`](../guardrail-interop-whitepaper.pdf)
+is a copy of the build output committed so the paper can be read directly on
+GitHub. After changing the sources, rebuild and copy it:
+
+```bash
+cp whitepaper/build/out/whitepaper.pdf whitepaper/guardrail-interop-whitepaper.pdf
+```
 
 ## What the build does
 

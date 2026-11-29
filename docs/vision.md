@@ -1,7 +1,11 @@
 # Guardrail Interop Protocol: Vision and Scope (Draft)
 
-*As of 2026-11-25. Discussion copy lives in a Claude doc; this file is the
-source of truth once changes are merged.*
+> **Archived (November 2026).** Kept as written for the record. The protocol
+> work stopped because the
+> [OWASP Agent Control Standard](https://github.com/GenAI-Security-Project/agent-control-standard)
+> covers the same ground; see the [README](../README.md#why-the-protocol-work-stopped).
+
+*As of 2026-11-25.*
 
 ## Summary
 
