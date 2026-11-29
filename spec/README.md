@@ -1,7 +1,10 @@
 # Spec
 
-> **Status: v0.1 draft, provisional.** Written before the whitepaper's outside
-> review and expected to change. Do not build production integrations on it yet.
+> **Status: withdrawn (November 2026).** This v0.1 draft is kept for the record
+> and should not be implemented. The
+> [OWASP Agent Control Standard](https://github.com/GenAI-Security-Project/agent-control-standard)
+> covers the same exchange; see the
+> [README](../README.md#why-the-protocol-work-stopped).
 
 The Guardrail Interop Protocol (GIP) defines how an enforcer (a platform hook,
 gateway or inline proxy) asks an external guardrail for a verdict, and what

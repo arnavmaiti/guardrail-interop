@@ -2,15 +2,15 @@
 
 | Field | Value |
 | --- | --- |
-| Status | **Draft, not sent** |
+| Status | **Not yet raised with the maintainers** |
 | Project | [LiteLLM](https://github.com/BerriAI/litellm) |
-| Channel | [LiteLLM vulnerability disclosure form](https://security.litellm.ai/vdp/) (per the project's [security policy](https://github.com/BerriAI/litellm/blob/main/.github/SECURITY.md); draft GHSAs are not accepted) |
-| Version tested | `ghcr.io/berriai/litellm:v1.111.0` |
+| Intended channel | [LiteLLM vulnerability disclosure form](https://security.litellm.ai/vdp/) (per the project's [security policy](https://github.com/BerriAI/litellm/blob/main/.github/SECURITY.md)), or a GitHub issue if the maintainers consider it an ordinary bug |
+| Version tested | `ghcr.io/berriai/litellm:v1.111.0`; the same handling is in the source on `main` as of 2026-11-29 |
 | Found | 2026-11-26, while testing guardrail failure behavior for a research paper |
-| Sent | |
+| Raised | |
 | Response | |
 
-Everything below the line is the text to submit.
+Everything below the line is the text prepared for the maintainers.
 
 ---
 
@@ -133,6 +133,17 @@ For comparison, with the same setup:
 
 Reproduced on 2026-11-26 with the files above.
 
+## Related
+
+LiteLLM v1.112.0-rc.1 fixed a similar issue in another integration: the Gray
+Swan guardrail "treating `error: true` replies and invalid scores as clean
+instead of following `fail_open`" (#52191).
+
+In the source on `main` as of 2026-11-29, the Generic Guardrail API handler
+checks only for `action == "BLOCKED"`; any other value, including an
+unrecognized one, is handled like `NONE`, and texts returned with it are
+applied.
+
 ## Suggested handling
 
 Treat an unrecognized `action` as a guardrail error, so it follows
@@ -143,6 +154,7 @@ documentation would make it visible to operators.
 ## Disclosure
 
 This came up in research on interoperability between AI gateways and external
-guardrails. We plan to describe the behavior in a paper and will not publish it
-before hearing from you. If you consider this an ordinary bug rather than a
-security issue, we are happy to open a public GitHub issue instead.
+guardrails, now published as an archived research repository. We have not
+identified a way for an end user of the proxy to trigger it. If you consider
+this an ordinary bug rather than a security issue, we are happy to open a
+public GitHub issue instead.

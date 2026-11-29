@@ -3,8 +3,9 @@
 **Working title:** *The N×M Guardrail Problem: Toward an Interoperable Verdict
 Protocol for AI Platforms*
 
-**Status:** first full draft (2026-11-26). Every section below is drafted;
-next is the review pass and the PDF build.
+**Status:** archived (2026-11-29). The paper was fully drafted, reviewed and
+built; see the [PDF](guardrail-interop-whitepaper.pdf) and the archive note in
+the [README](../README.md#why-the-protocol-work-stopped).
 
 ## Draft files
 
