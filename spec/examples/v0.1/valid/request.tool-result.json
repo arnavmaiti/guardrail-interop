@@ -1,0 +1,29 @@
+{
+  "gip": "0.1",
+  "id": "chk_01JF6X8K2Q",
+  "phase": "tool_result",
+  "deadline_ms": 2000,
+  "on_failure": "block",
+  "enforcer": {
+    "can_modify": false
+  },
+  "context": {
+    "scope": "latest_turn",
+    "turns": 1,
+    "truncated": false
+  },
+  "messages": [],
+  "tool_results": [
+    {
+      "tool_call_id": "call_7",
+      "name": "crm_search",
+      "content": [
+        {
+          "type": "text",
+          "text": "3 accounts renewing in Q4"
+        }
+      ],
+      "is_error": false
+    }
+  ]
+}

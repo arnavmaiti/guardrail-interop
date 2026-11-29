@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/arnavmaiti/guardrail-interop/main/spec/schema/v0.1/verdict.schema.json",
+  "title": "GIP v0.1 verdict",
+  "description": "DRAFT, provisional (GEP-0001). Returned by a guardrail with HTTP 200. Anything that does not validate is a failure, never a verdict (P5).",
+  "type": "object",
+  "required": ["gip", "id", "decision"],
+  "properties": {
+    "gip": { "$ref": "common.schema.json#/$defs/version" },
+    "id": { "$ref": "common.schema.json#/$defs/id" },
+    "decision": {
+      "description": "allow, deny or modify, or a decision added by an extension listed in extensions_used.",
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$"
+    },
+    "reason": {
+      "description": "Kept separate from the decision and from audit evidence (P9).",
+      "type": "object",
+      "properties": {
+        "user": {
+          "description": "Safe to show a person.",
+          "type": "string",
+          "maxLength": 500
+        },
+        "agent": {
+          "description": "For an agent to act on, for example a safe alternative.",
+          "type": "string",
+          "maxLength": 2000
+        }
+      },
+      "additionalProperties": false
+    },
+    "modifications": {
+      "description": "Whole-message replacements, by index into the request's messages. Only with decision modify.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["message", "content"],
+        "properties": {
+          "message": { "type": "integer", "minimum": 0 },
+          "content": { "$ref": "common.schema.json#/$defs/content" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "evidence": {
+      "description": "Opaque audit data. The enforcer records it; nothing may depend on it.",
+      "type": "object",
+      "properties": {
+        "ref": { "type": "string", "maxLength": 128 }
+      },
+      "additionalProperties": false
+    },
+    "extensions_used": {
+      "description": "Extensions this verdict relies on. Each must have been offered in the request's enforcer.extensions.",
+      "type": "array",
+      "items": { "$ref": "common.schema.json#/$defs/extension_name" },
+      "uniqueItems": true
+    }
+  },
+  "allOf": [
+    {
+      "description": "A decision outside the core requires a declared extension.",
+      "if": {
+        "properties": { "decision": { "not": { "enum": ["allow", "deny", "modify"] } } }
+      },
+      "then": { "required": ["extensions_used"] }
+    },
+    {
+      "description": "ask_user/0.1 adds the ask_user decision.",
+      "if": { "properties": { "decision": { "const": "ask_user" } } },
+      "then": {
+        "required": ["extensions_used"],
+        "properties": { "extensions_used": { "type": "array", "contains": { "const": "ask_user/0.1" } } }
+      }
+    },
+    {
+      "description": "modifications appear with modify and only with modify.",
+      "if": { "properties": { "decision": { "const": "modify" } } },
+      "then": { "required": ["modifications"] },
+      "else": { "not": { "required": ["modifications"] } }
+    }
+  ],
+  "additionalProperties": false
+}

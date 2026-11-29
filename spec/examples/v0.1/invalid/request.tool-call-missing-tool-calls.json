@@ -1,0 +1,26 @@
+{
+  "gip": "0.1",
+  "id": "chk_01JF6X8K2Q",
+  "phase": "tool_call",
+  "deadline_ms": 2000,
+  "on_failure": "block",
+  "enforcer": {
+    "can_modify": true
+  },
+  "context": {
+    "scope": "latest_turn",
+    "turns": 1,
+    "truncated": false
+  },
+  "messages": [
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "text",
+          "text": "My card number is 4111 1111 1111 1111. Please refund me."
+        }
+      ]
+    }
+  ]
+}

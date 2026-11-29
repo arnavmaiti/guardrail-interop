@@ -10,3 +10,12 @@ updates:
       # One PR for all action updates, so bumps don't conflict with each other.
       github-actions:
         patterns: ["*"]
+  - package-ecosystem: npm
+    directory: /spec/tools
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: chore
+    groups:
+      spec-tools:
+        patterns: ["*"]

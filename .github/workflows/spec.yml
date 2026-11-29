@@ -1,0 +1,34 @@
+name: spec
+
+on:
+  pull_request:
+    paths:
+      - "spec/**"
+      - "whitepaper/sections/07-protocol-sketch.md"
+      - ".github/workflows/spec.yml"
+  push:
+    branches: [main]
+    paths:
+      - "spec/**"
+      - "whitepaper/sections/07-protocol-sketch.md"
+      - ".github/workflows/spec.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  schemas:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: spec/tools
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: spec/tools/package-lock.json
+      - run: npm ci
+      - name: Validate schemas, examples and the whitepaper sketch
+        run: npm run validate

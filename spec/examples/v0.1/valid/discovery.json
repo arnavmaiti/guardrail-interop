@@ -1,0 +1,28 @@
+{
+  "gip_versions": [
+    "0.1"
+  ],
+  "endpoint": "https://guard.example.com/gip/v0.1/check",
+  "phases": [
+    "input",
+    "output",
+    "tool_call",
+    "tool_result"
+  ],
+  "auth_profiles": [
+    "standard-webhooks",
+    "oauth2-client-credentials"
+  ],
+  "extensions": [
+    "ask_user/0.1"
+  ],
+  "max_request_bytes": 10485760,
+  "context": {
+    "accepts": [
+      "latest_turn",
+      "window",
+      "full"
+    ],
+    "needs": "window"
+  }
+}

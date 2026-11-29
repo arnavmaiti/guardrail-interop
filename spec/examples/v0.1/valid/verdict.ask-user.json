@@ -1,0 +1,11 @@
+{
+  "gip": "0.1",
+  "id": "chk_01JF6X8K2Q",
+  "decision": "ask_user",
+  "extensions_used": [
+    "ask_user/0.1"
+  ],
+  "reason": {
+    "user": "This command deletes your cache folder. Allow it?"
+  }
+}
