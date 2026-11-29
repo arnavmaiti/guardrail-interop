@@ -1,0 +1,51 @@
+{
+  "gip": "0.1",
+  "id": "chk_01JF6X8K2Q",
+  "phase": "tool_call",
+  "deadline_ms": 2000,
+  "on_failure": "block",
+  "enforcer": {
+    "can_modify": false,
+    "extensions": [
+      "ask_user/0.1"
+    ]
+  },
+  "context": {
+    "scope": "latest_turn",
+    "turns": 1,
+    "truncated": false
+  },
+  "messages": [
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "text",
+          "text": "I'll clean up the build folder."
+        }
+      ]
+    }
+  ],
+  "tool_calls": [
+    {
+      "id": "call_1",
+      "name": "bash",
+      "arguments": {
+        "command": "rm -rf ./build ~/.cache"
+      },
+      "provider": {
+        "kind": "client",
+        "origin": null,
+        "verified": false
+      }
+    }
+  ],
+  "subject": {
+    "tenant": "t_9f2c",
+    "actor": "u_4411"
+  },
+  "policy_ref": "coding-agents-strict",
+  "trace": {
+    "traceparent": "00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01"
+  }
+}

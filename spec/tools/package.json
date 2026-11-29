@@ -1,0 +1,13 @@
+{
+  "name": "gip-spec-tools",
+  "private": true,
+  "description": "Validates the GIP JSON Schemas against examples and the whitepaper's protocol sketch.",
+  "type": "module",
+  "scripts": {
+    "validate": "node validate.mjs"
+  },
+  "dependencies": {
+    "ajv": "8.17.1",
+    "ajv-formats": "3.0.1"
+  }
+}

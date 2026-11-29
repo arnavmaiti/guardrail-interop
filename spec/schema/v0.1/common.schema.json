@@ -1,0 +1,116 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/arnavmaiti/guardrail-interop/main/spec/schema/v0.1/common.schema.json",
+  "title": "GIP v0.1 shared definitions",
+  "description": "DRAFT, provisional (GEP-0001). Types shared by the check request, verdict and discovery schemas.",
+  "$defs": {
+    "version": {
+      "description": "Protocol version this message follows.",
+      "type": "string",
+      "const": "0.1"
+    },
+    "id": {
+      "description": "Opaque identifier for one check. The verdict echoes it. With the standard-webhooks auth profile it equals the webhook-id header.",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9._:-]+$"
+    },
+    "phase": {
+      "description": "What is being checked.",
+      "type": "string",
+      "enum": ["input", "output", "tool_call", "tool_result"]
+    },
+    "extension_name": {
+      "description": "A versioned extension name, for example ask_user/0.1.",
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*/[0-9]+\\.[0-9]+$"
+    },
+    "context_scope": {
+      "type": "string",
+      "enum": ["latest_turn", "window", "full"]
+    },
+    "auth_profile": {
+      "type": "string",
+      "enum": ["standard-webhooks", "oauth2-client-credentials", "mtls"]
+    },
+    "text_block": {
+      "type": "object",
+      "required": ["type", "text"],
+      "properties": {
+        "type": { "const": "text" },
+        "text": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "image_block": {
+      "description": "An image, by reference or inline. Exactly one of url or data.",
+      "type": "object",
+      "required": ["type", "media_type"],
+      "properties": {
+        "type": { "const": "image" },
+        "media_type": { "type": "string", "pattern": "^image/[A-Za-z0-9.+-]+$" },
+        "url": { "type": "string", "format": "uri" },
+        "data": { "type": "string", "contentEncoding": "base64" }
+      },
+      "oneOf": [
+        { "required": ["url"], "not": { "required": ["data"] } },
+        { "required": ["data"], "not": { "required": ["url"] } }
+      ],
+      "additionalProperties": false
+    },
+    "content_block": {
+      "oneOf": [
+        { "$ref": "#/$defs/text_block" },
+        { "$ref": "#/$defs/image_block" }
+      ]
+    },
+    "content": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/content_block" }
+    },
+    "message": {
+      "description": "One message in the normalized format (P7). Adapters translate platform formats into this.",
+      "type": "object",
+      "required": ["role", "content"],
+      "properties": {
+        "role": { "type": "string", "enum": ["system", "user", "assistant", "tool"] },
+        "content": { "$ref": "#/$defs/content" }
+      },
+      "additionalProperties": false
+    },
+    "provider": {
+      "description": "Who runs or provides a tool (P6). An absent or null origin means unknown, not safe.",
+      "type": "object",
+      "required": ["kind", "verified"],
+      "properties": {
+        "kind": { "type": "string", "enum": ["platform", "application", "third_party", "client"] },
+        "origin": { "type": ["string", "null"], "format": "uri" },
+        "verified": { "type": "boolean" }
+      },
+      "additionalProperties": false
+    },
+    "tool_call": {
+      "type": "object",
+      "required": ["id", "name", "arguments", "provider"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string", "minLength": 1 },
+        "arguments": { "type": "object" },
+        "provider": { "$ref": "#/$defs/provider" }
+      },
+      "additionalProperties": false
+    },
+    "tool_result": {
+      "type": "object",
+      "required": ["tool_call_id", "name", "content", "is_error"],
+      "properties": {
+        "tool_call_id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string", "minLength": 1 },
+        "content": { "$ref": "#/$defs/content" },
+        "is_error": { "type": "boolean" }
+      },
+      "additionalProperties": false
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "gip_versions": [
+    "0.1"
+  ],
+  "endpoint": "http://guard.example.com/check",
+  "phases": [
+    "input"
+  ],
+  "auth_profiles": [
+    "mtls"
+  ]
+}

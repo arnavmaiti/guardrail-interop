@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/arnavmaiti/guardrail-interop/main/spec/schema/v0.1/check-request.schema.json",
+  "title": "GIP v0.1 check request",
+  "description": "DRAFT, provisional (GEP-0001). Sent by an enforcer to a guardrail.",
+  "type": "object",
+  "required": ["gip", "id", "phase", "deadline_ms", "on_failure", "enforcer", "context", "messages"],
+  "properties": {
+    "gip": { "$ref": "common.schema.json#/$defs/version" },
+    "id": { "$ref": "common.schema.json#/$defs/id" },
+    "phase": { "$ref": "common.schema.json#/$defs/phase" },
+    "deadline_ms": {
+      "description": "How long the enforcer will wait for a verdict, in milliseconds from when it sends the request (P3).",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 60000
+    },
+    "on_failure": {
+      "description": "What the enforcer will do if no valid verdict arrives in time (P4).",
+      "type": "string",
+      "enum": ["block", "proceed", "proceed_unchecked"]
+    },
+    "enforcer": {
+      "description": "What the enforcer can apply, and which extensions it accepts (P2).",
+      "type": "object",
+      "required": ["can_modify"],
+      "properties": {
+        "can_modify": { "type": "boolean" },
+        "extensions": {
+          "type": "array",
+          "items": { "$ref": "common.schema.json#/$defs/extension_name" },
+          "uniqueItems": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "context": {
+      "description": "How much conversation the request carries (P8).",
+      "type": "object",
+      "required": ["scope"],
+      "properties": {
+        "scope": { "$ref": "common.schema.json#/$defs/context_scope" },
+        "turns": { "type": "integer", "minimum": 0 },
+        "truncated": { "type": "boolean" }
+      },
+      "additionalProperties": false
+    },
+    "messages": {
+      "type": "array",
+      "items": { "$ref": "common.schema.json#/$defs/message" }
+    },
+    "tool_calls": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "common.schema.json#/$defs/tool_call" }
+    },
+    "tool_results": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "common.schema.json#/$defs/tool_result" }
+    },
+    "subject": {
+      "description": "Opaque identifiers a guardrail may use to choose a policy. Claims, not proof.",
+      "type": "object",
+      "properties": {
+        "tenant": { "type": "string", "maxLength": 256 },
+        "actor": { "type": "string", "maxLength": 256 }
+      },
+      "additionalProperties": false
+    },
+    "policy_ref": {
+      "description": "Opaque policy selector passed through to the guardrail (P1).",
+      "type": "string",
+      "maxLength": 256
+    },
+    "trace": {
+      "type": "object",
+      "properties": {
+        "traceparent": {
+          "description": "W3C Trace Context traceparent value.",
+          "type": "string",
+          "pattern": "^[0-9a-f]{2}-[0-9a-f]{32}-[0-9a-f]{16}-[0-9a-f]{2}$"
+        }
+      },
+      "additionalProperties": false
+    },
+    "ext": {
+      "description": "Request fields added by extensions, keyed by extension name. Only for extensions listed in enforcer.extensions.",
+      "type": "object",
+      "propertyNames": { "$ref": "common.schema.json#/$defs/extension_name" }
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "phase": { "const": "tool_call" } } },
+      "then": { "required": ["tool_calls"] },
+      "else": { "not": { "required": ["tool_calls"] } }
+    },
+    {
+      "if": { "properties": { "phase": { "const": "tool_result" } } },
+      "then": { "required": ["tool_results"] },
+      "else": { "not": { "required": ["tool_results"] } }
+    }
+  ],
+  "additionalProperties": false
+}

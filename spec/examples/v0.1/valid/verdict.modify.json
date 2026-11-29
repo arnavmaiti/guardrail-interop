@@ -1,0 +1,22 @@
+{
+  "gip": "0.1",
+  "id": "chk_01JF6X9M4R",
+  "decision": "modify",
+  "modifications": [
+    {
+      "message": 0,
+      "content": [
+        {
+          "type": "text",
+          "text": "My card number is [REDACTED]. Please refund me."
+        }
+      ]
+    }
+  ],
+  "reason": {
+    "user": "A payment card number was removed before sending."
+  },
+  "evidence": {
+    "ref": "eval_7732"
+  }
+}

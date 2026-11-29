@@ -1,0 +1,12 @@
+{
+  "gip": "0.1",
+  "id": "chk_01JF6X8K2Q",
+  "decision": "deny",
+  "reason": {
+    "user": "This command deletes files outside the project folder.",
+    "agent": "Deleting ~/.cache is outside the workspace. Remove only ./build, or ask the user."
+  },
+  "evidence": {
+    "ref": "eval_7731"
+  }
+}
